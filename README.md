@@ -2,7 +2,21 @@
 
 AI-assisted cloud resilience platform featuring predictive failure detection, policy-governed self-healing, disaster recovery orchestration, dependency intelligence and continuous infrastructure monitoring.
 
-[Architecture](#architecture) · [Local demo](docs/demo.md) · [API](docs/operations-api.md) · [Security review](docs/completion.md) · [CI checks](../../actions)
+[Architecture](#architecture) · [Local demo](docs/demo.md) · [API](docs/operations-api.md) · [Security review](docs/completion.md) · [CI checks](https://github.com/Cloud-techhh/cloudsentinel-autonomous-resilience/actions)
+
+## Verified GitHub Actions
+
+[![Local Validation](https://github.com/Cloud-techhh/cloudsentinel-autonomous-resilience/actions/workflows/local-validation.yml/badge.svg?branch=main)](https://github.com/Cloud-techhh/cloudsentinel-autonomous-resilience/actions/workflows/local-validation.yml)
+[![Security and Dependency Validation](https://github.com/Cloud-techhh/cloudsentinel-autonomous-resilience/actions/workflows/security-validation.yml/badge.svg?branch=main)](https://github.com/Cloud-techhh/cloudsentinel-autonomous-resilience/actions/workflows/security-validation.yml)
+
+On 26 December 2026 both hosted workflows passed for [`1a8a74f`](https://github.com/Cloud-techhh/cloudsentinel-autonomous-resilience/commit/1a8a74f75e9201bc48e17dcd6ef55b40d6b2beb1).
+
+| Hosted workflow | Verified result |
+| --- | --- |
+| [Local Validation](https://github.com/Cloud-techhh/cloudsentinel-autonomous-resilience/actions/runs/51978175545) | 235 tests passed, four mocked EKS plans passed, dashboard rehearsal and manifests passed |
+| [Security and Dependency Validation](https://github.com/Cloud-techhh/cloudsentinel-autonomous-resilience/actions/runs/51978175610) | Infrastructure defaults, two container images and four Python requirement sets passed |
+
+CI uses a signed synthetic fixture. Protected custody verification stays offline. **Deployment remains gated.** The default configuration uses a private EKS endpoint. The [operator plan](docs/deployment.md) preserves the current restricted endpoint pending independent review.
 
 ## Capability status
 
@@ -84,7 +98,7 @@ flowchart TD
 | Local PostgreSQL | RTO 1.089622 s, RPO 1.441683 s, 23 final rows | Historical local run with synthetic transactions |
 | [Local rehearsal](docs/demo.md) | 38 s, 100 modeled requests, zero failures | Simulated time excludes operator delay |
 | Held-out prediction | 35.65% recall, 4.86% false positives, 360 s median lead | 350 synthetic windows, 50 abstentions excluded from rates. Recall misses the 80% objective |
-| Regression | 233 passed with disposable TLS PostgreSQL | Includes offline audit, policy, telemetry and API checks |
+| Regression | 235 passed with disposable TLS PostgreSQL | Includes offline audit, policy, telemetry and API checks |
 
 Live identifies the origin of a measurement. The console separately marks saved and stale captures. Synthetic events use constructed inputs. Simulated results use models. Missing readings remain unknown. Predictions and AI recommendations are advisory only.
 
@@ -94,6 +108,6 @@ Live identifies the origin of a measurement. The console separately marks saved 
 - [CI gates and open findings](docs/ci.md) · [Deployment review](docs/deployment.md) · [Threat model](docs/threat-model.md)
 - [Discovery](docs/dependency-discovery.md) · [Prediction](docs/predictive-hardening.md) · [Stateful recovery](docs/stateful-dr.md) · [Local development](docs/local-development.md)
 
-The monitoring plan adds one on-demand table and updates the collector and its role policy in place. Estimated monthly increase at two workers is **$0.28** before credits and variable charges. The cost model allocates approximately $0.0675 to DynamoDB, $0.1728 to CloudWatch and $0.036 to Lambda. Account-wide spend is unavailable. The dashboard and demo run locally without hosted compute.
+The [combined plan](docs/deployment.md) includes two in-place subnet updates with no replacements or deletions. The monitoring plan adds one on-demand table and updates the collector and its role policy in place. Estimated monthly increase at two workers is **$0.28** before credits and variable charges. The cost model allocates approximately $0.0675 to DynamoDB, $0.1728 to CloudWatch and $0.036 to Lambda. Account-wide spend is unavailable. The dashboard and demo run locally without hosted compute.
 
-Conditional deployment approval requires independent disposition of the four findings and passing release checks. Independent signing custody, KMS deployment, restricted Kubernetes access, live RDS restore, FIS and paid inference remain deferred. The AWS assessment module fails closed without trusted enrollment. Preserve the five legacy records and checksum manifests under independent custody. Their deleted historical key prevents fresh signature verification. The cancelled DR window stays inactive.
+Review the retained endpoint exposure, encryption control and subnet launch dependencies before deployment. Independent signing custody, KMS deployment, restricted Kubernetes access, live RDS restore, FIS and paid inference remain deferred. The AWS assessment module fails closed without trusted enrollment. Preserve the five legacy records and checksum manifests under independent custody. Their deleted historical key prevents fresh signature verification. The cancelled DR window stays inactive.

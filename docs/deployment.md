@@ -15,6 +15,10 @@ The foundation refresh normalized an EKS access entry's tags from null to an emp
 
 The EKS module defaults to private access. A precondition requires a verified private administrator and emergency path before it allows a private-only plan. The review plan explicitly set retain_operator_endpoint=true and used the existing single IPv4 /32 from the verified cluster. Verify that address independently before any release. Public reachability from it remains a real exposure requiring independent acceptance until migration. Never set private_path_verified to bypass a failed preflight. A private-only migration requires its own plan and approval.
 
+## Difference between source and operator scans
+
+Trivy evaluated the private-by-default source on GitHub. A separate offline scan supplied the actual protected review inputs via `--tf-vars`. It reported AWS-0040 for the retained public endpoint and AWS-0041 for its public /32. Both findings remain active. The second finding becomes observable when the address is supplied explicitly. No CIDR, plan or state file is included in Git. Recheck the effective operator inputs and require independent review of these exposures before deployment. Scanning only the change set can miss the unchanged endpoint.
+
 ## Monitoring detail
 
 | Address | Change | Purpose |
