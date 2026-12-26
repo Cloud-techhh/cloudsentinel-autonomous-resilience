@@ -1,10 +1,10 @@
-# Consolidated deployment review
+# Monitoring release and deferred foundation
 
-**Conditional approval held.** See the [security review](completion.md) for the outstanding independent decisions. The monitoring plan and network changes have separate approval boundaries. The local dashboard and simulation run without AWS deployment. Do not apply any historical KMS, RDS, FIS, healing or IAM bootstrap plans.
+**Monitoring deployed independently on 26 December 2026. Foundation changes remain unapplied.** See the [completion report](completion.md) for evidence and the outstanding independent decisions.
 
 ## Consolidated plan · 26 December 2026
 
-Two independently managed states produced **one creation, four in-place updates, zero deletions and zero replacements**. Plan binaries stay outside Git. No infrastructure has been changed.
+Two independently managed states produced **one creation, four in-place updates, zero deletions and zero replacements**. Plan binaries stay outside Git. Only the monitoring stack was subsequently released. The combined plan is historical. Never reuse its saved plans.
 
 | Root | Planned changes | Incremental monthly cost |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ The EKS module defaults to private access. A precondition requires a verified pr
 
 Trivy evaluated the private-by-default source on GitHub. A separate offline scan supplied the actual protected review inputs via `--tf-vars`. It reported AWS-0040 for the retained public endpoint and AWS-0041 for its public /32. Both findings remain active. The second finding becomes observable when the address is supplied explicitly. No CIDR, plan or state file is included in Git. Recheck the effective operator inputs and require independent review of these exposures before deployment. Scanning only the change set can miss the unchanged endpoint.
 
-## Monitoring detail
+## Monitoring release
 
 | Address | Change | Purpose |
 | --- | --- | --- |
@@ -29,21 +29,13 @@ Trivy evaluated the private-by-default source on GitHub. A separate offline scan
 
 One addition, two in-place updates, no replacements or deletions. The final refresh matched the prior telemetry plan's configuration, variables, planned values and resource changes. Terraform formatting and validation passed. The collector archive matched both the reviewed checksum and its source files. See plan and checksums. The binary plan stays in the authorized Terraform workspace and can contain sensitive state.
 
-## Review and release
+## Scope and repeatability
 
-Use the existing stateful workspace, correct profile, approved non-root principal and pinned providers. A clean checkout lacks the deployed state and existing receiver artifact. Never initialize a replacement deployment against empty state. The unchanged receiver uses `monitor.zip`. The collector builder writes only `collector.zip`.
+The monitoring root has its own state and uses the existing event bus. The collector reads managed node group metadata from the AWS EKS service, Auto Scaling group descriptions and CloudWatch metrics. It needs no Kubernetes endpoint, kubeconfig, VPC dependency, subnet changes or foundation state. The retained operator endpoint findings govern the foundation release. Neither has been accepted or waived.
 
-```sh
-cd terraform/monitoring
-export AWS_PROFILE=cloudsentinel-admin AWS_REGION=ap-south-1
-aws sts get-caller-identity
-shasum -a 256 -c ../../reports/final/plan.sha256
-terraform fmt -check
-terraform validate
-terraform show -no-color final.tfplan
-```
+The full monitoring plan ran from the protected workspace without targeting. The operator compared it with both saved monitoring reviews, verified the package and Terraform source hashes, validated the live role and ran the security scan, release evidence check and tests. The saved plan changed only the three addresses above. No public endpoint, new network path, reader identity or recovery permissions were added. The existing receiver and five-minute schedule stayed in place.
 
-Immediately before release refresh with `terraform plan -input=false -out=release.tfplan`. Compare addresses, complete resource changes, inputs and package hashes with the approved review. Stop on drift, replacements or any unrelated change. Only after consolidated approval may the authorized operator apply the exact reviewed release plan. The five-minute schedule already exists, so the next collection can write immediately. Check the next successful collector invocation, snapshot and timestamped state rows. A healthy interval need not open any incident. Confirm the receiver and scheduler are unchanged and run `terraform plan -detailed-exitcode` expecting zero. On failure preserve observations and review a rollback restoring the prior collector package, environment and role policy while retaining the protected table.
+For future reviews, use the existing stateful checkout with the authorized non-root identity in Mumbai. Run formatting, validation, source checks, package verification and a fresh full plan. Stop on unexpected changes. A clean source export has placeholder identifiers and lacks deployment state. Do not deploy it. Check drift from the monitoring root using `terraform plan -input=false -detailed-exitcode`. Expect exit code zero. If rollback is needed, preserve the table and its evidence and review a plan restoring the prior collector package, configuration and policy.
 
 ## Security and cost
 

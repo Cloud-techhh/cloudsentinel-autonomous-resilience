@@ -2,7 +2,27 @@
 
 26 December 2026 · Development environment · Mumbai
 
-**Local validation passed. Cloud deployment is on hold.** The AWS operator identity and region were verified read-only. No AWS resource mutation, signing change, new recurring invocation or recovery action was performed.
+**Monitoring released and verified. Foundation deferred.** The operator used the independent monitoring state and a full untargeted plan. [Scope and costs](deployment.md) are documented separately. The two EKS findings remain open and require independent disposition before the foundation release.
+
+## Monitoring release evidence
+
+| Check | Result |
+| --- | --- |
+| Scope | One on-demand DynamoDB table created, collector Lambda and inline policy updated in place. No deletes or replacements |
+| Scheduled collection | CloudWatch recorded the updated collector at 17:09:27 UTC on 26 December 2026. The snapshot and history agreed on 5 live series |
+| Worker telemetry | 100% healthy capacity at the observed interval. All five series were healthy |
+| Persistence | 5 state records checked for retention. The live event query returned 0 transitions |
+| Deduplication | The read-only check presented 5 persisted observations again. All returned duplicate before a write was needed |
+| Dashboard | The loopback API retrieved fresh AWS telemetry and matched DynamoDB state and event queries against the schema |
+| Stack drift | Full monitoring refresh returned exit code 0. Foundation was outside the release |
+| Security | Active table, on-demand capacity, default AWS-owned encryption at rest, deletion protection and TTL enabled. Both Lambda package hashes matched |
+| Tests | 235 local tests passed after deployment. Protected historical custody verification passed separately |
+
+No live failure was induced. Transition history is populated on opening, severity changes and resolution. Healthy observations can persist as state without generating incident events. Lifecycle and concurrent-write assertions used isolated local fixtures. No test incidents were inserted into live history. The dashboard used an existing authorized identity for the check. Live reads remain opt-in.
+
+The new table grant permits only GetItem and PutItem with a required live partition key. Active incidents have no expiry. Inactive state expires after 14 days and transitions after 90 days, subject to asynchronous TTL deletion. No additional dashboard grants or Kubernetes permissions were created.
+
+Estimated incremental cost is **$0.28 per month** at two workers, before credits and variable usage. This is a forecast. Billing totals were not measured. No foundation infrastructure was applied.
 
 ## Independent decisions required
 
@@ -15,17 +35,9 @@ These are technical findings for the infrastructure owner and independent securi
 | AWS-0164 · High · ap-south-1a | Auto-assignment is enabled. The single interface observed belonged to a NAT gateway. Neither cluster nor worker group selected this subnet. | True positive for future launches. A public address increases exposure where routing and security rules also permit traffic. Review launch dependencies before disabling assignment. |
 | AWS-0164 · High · ap-south-1b | Auto-assignment is enabled. No interfaces were observed. Cluster and workers use other subnets. | True positive for future launches. Absence of current interfaces does not prevent future exposure. Apply the same review independently. |
 
-The [consolidated plan](deployment.md) covers both remediated subnet definitions and the monitoring proposal. Seven boundary checks and four mocked EKS plans validate the source controls. The hosted scan assesses the private default. The retained live operator path requires independent disposition of AWS-0040 and AWS-0041. Both were reproduced with explicit operator inputs. See [CI](ci.md) for the scoped encryption false-positive review.
+The [consolidated plan](deployment.md) covers both remediated subnet definitions and the separate monitoring release. Seven boundary checks and four mocked EKS plans validate the source controls. The hosted scan assesses the private default. The retained live operator path requires independent disposition of AWS-0040 and AWS-0041. Both were reproduced with explicit operator inputs. See [CI](ci.md) for the scoped encryption false-positive review.
 
 Independent sign-off should identify each rule and affected resource, decision, evidence, approving identity, date, expiry, owner and remediation or recheck date. Require auditable disposition in the release gate. No repository-wide suppression is appropriate.
-
-## Release decision
-
-The original binary, both packages and Terraform files match their checksums. The monitoring refresh matched all four comparison fields with no reported resource drift. The separate foundation refresh normalized empty tags with no planned access-entry change. See the comparison. The monitoring proposal creates a deletion-protected on-demand incident table with TTL and updates the collector Lambda and inline policy. No replacement or deletion is planned. The existing schedule stays unchanged.
-
-The policy limits new GetItem and PutItem permissions to the exact table with a required live partition key. It adds no scan, delete, dashboard access, signing or remediation authority. The dashboard has a separate opt-in Query path. Actual enforcement still requires deployed validation. The [release procedure](deployment.md) covers refresh and rollback. After approval verify two scheduled intervals, observed timestamps, duplicate suppression, lifecycle transitions, least privilege, dashboard reads and a final zero-change plan. Do not inject fixtures into the live partition.
-
-The modeled incremental cost is approximately **$0.28 per month** for two workers. No new deployment cost was incurred. Existing AWS usage, on-demand reads and GitHub runner billing are outside that estimate. The unchanged preflight comparison cannot establish post-deployment drift, history persistence or schedule success.
 
 ## Test evidence
 
@@ -36,7 +48,7 @@ The modeled incremental cost is approximately **$0.28 per month** for two worker
 
 ## Repository custody and release blockers
 
-This repository contains the sanitized source export. The original operator workspace stays separate. Consult the Actions tab for hosted checks. Release requires independent security disposition and protected evidence verification.
+This repository contains the sanitized source export. The original operator workspace stays separate. Consult the Actions tab for hosted checks. Foundation release requires independent security disposition and protected evidence verification.
 
 From the original operator checkout use `python scripts/publication.py ../fresh-review` with Python 3.13+ to generate a new review directory. Review its entire file list before staging. The export replaces operational identifiers, includes selected de-identified and synthetic fixtures, and excludes state, plans, private history, database files, raw inventory, screenshots and operational configuration values. It is for code review and local simulation only. Never deploy placeholder identities.
 

@@ -16,16 +16,16 @@ On 26 December 2026 both hosted workflows passed for [`1a8a74f`](https://github.
 | [Local Validation](https://github.com/Cloud-techhh/cloudsentinel-autonomous-resilience/actions/runs/51978175545) | 235 tests passed, four mocked EKS plans passed, dashboard rehearsal and manifests passed |
 | [Security and Dependency Validation](https://github.com/Cloud-techhh/cloudsentinel-autonomous-resilience/actions/runs/51978175610) | Infrastructure defaults, two container images and four Python requirement sets passed |
 
-CI uses a signed synthetic fixture. Protected custody verification stays offline. **Deployment remains gated.** The default configuration uses a private EKS endpoint. The [operator plan](docs/deployment.md) preserves the current restricted endpoint pending independent review.
+CI uses a signed synthetic fixture. Protected custody verification stays offline. **Monitoring is deployed. Foundation changes remain gated.** The default configuration uses a private EKS endpoint. The [operator plan](docs/deployment.md) preserves the current restricted endpoint pending independent review.
 
 ## Capability status
 
 | Mode | What you can verify |
 | --- | --- |
-| Live in the original environment | Authorized read-only EKS worker discovery, Auto Scaling capacity and CloudWatch metrics. This checkout displays de-identified saved observations by default. |
+| Live in the original environment | Authorized read-only EKS worker discovery, Auto Scaling capacity, CloudWatch metrics and persistent DynamoDB history. This checkout displays de-identified saved observations by default. |
 | Historical measurements | EKS pod replacement and local PostgreSQL recovery were measured separately. Private transaction ledgers and audit exports stay outside Git. |
 | Local simulation | Explore dependency impact, classify a crash loop, review the recommendation, approve or deny an in-memory recovery and verify the modeled outcome. |
-| Deferred or gated | Cloud remediation, production signing, restricted Kubernetes operations, live RDS restoration, FIS and paid inference remain disabled or deferred. Persistent telemetry history awaits approval. |
+| Deferred or gated | Cloud remediation, production signing, restricted Kubernetes operations, live RDS restoration, FIS and paid inference remain disabled or deferred. |
 
 **Safety boundary** — AI is advisory only. This sanitized repository uses placeholder infrastructure identifiers. Keep deployment and recovery credentials out of this checkout. The private evidence gate requires protected validation.
 
@@ -60,7 +60,7 @@ flowchart LR
   G --> M[Monitoring snapshots]
   G --> B[EventBridge early warnings]
   B --> I[Independent advisory inbox]
-  G -. proposed .-> D[(DynamoDB incident history)]
+  G --> D[(DynamoDB incident history)]
   D -. optional query .-> A[Loopback operations API]
   C -. opt-in reads .-> A
   M -. offline export .-> S[Saved evidence]
@@ -102,12 +102,16 @@ flowchart TD
 
 Live identifies the origin of a measurement. The console separately marks saved and stale captures. Synthetic events use constructed inputs. Simulated results use models. Missing readings remain unknown. Predictions and AI recommendations are advisory only.
 
+## Monitoring release
+
+The [completion report](docs/completion.md) separates live AWS validation from local simulations. The isolated monitoring deployment added DynamoDB history and updated the collector Lambda and its IAM policy. The existing five-minute schedule continues. This repository contains no AWS credentials or private history.
+
 ## Release and operations
 
 - [Operations API, security and read-only configuration](docs/operations-api.md) · [Experiment API](docs/control-plane-api.md)
 - [CI gates and open findings](docs/ci.md) · [Deployment review](docs/deployment.md) · [Threat model](docs/threat-model.md)
 - [Discovery](docs/dependency-discovery.md) · [Prediction](docs/predictive-hardening.md) · [Stateful recovery](docs/stateful-dr.md) · [Local development](docs/local-development.md)
 
-The [combined plan](docs/deployment.md) includes two in-place subnet updates with no replacements or deletions. The monitoring plan adds one on-demand table and updates the collector and its role policy in place. Estimated monthly increase at two workers is **$0.28** before credits and variable charges. The cost model allocates approximately $0.0675 to DynamoDB, $0.1728 to CloudWatch and $0.036 to Lambda. Account-wide spend is unavailable. The dashboard and demo run locally without hosted compute.
+The [combined plan](docs/deployment.md) includes two in-place subnet updates with no replacements or deletions. The monitoring release added one on-demand table and updated the collector and its role policy in place. Estimated monthly increase at two workers is **$0.28** before credits and variable charges. The cost model allocates approximately $0.0675 to DynamoDB, $0.1728 to CloudWatch and $0.036 to Lambda. Account-wide spend is unavailable. The dashboard and demo run locally without hosted compute.
 
-Review the retained endpoint exposure, encryption control and subnet launch dependencies before deployment. Independent signing custody, KMS deployment, restricted Kubernetes access, live RDS restore, FIS and paid inference remain deferred. The AWS assessment module fails closed without trusted enrollment. Preserve the five legacy records and checksum manifests under independent custody. Their deleted historical key prevents fresh signature verification. The cancelled DR window stays inactive.
+Review the retained endpoint exposure, encryption control and subnet launch dependencies before foundation deployment. Independent signing custody, KMS deployment, restricted Kubernetes access, live RDS restore, FIS and paid inference remain deferred. The AWS assessment module fails closed without trusted enrollment. Preserve the five legacy records and checksum manifests under independent custody. Their deleted historical key prevents fresh signature verification. The cancelled DR window stays inactive.
