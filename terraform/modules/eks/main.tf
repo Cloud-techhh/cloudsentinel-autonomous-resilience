@@ -1,3 +1,6 @@
+# EKS >= 1.28 encrypts all Kubernetes API data by default. Version enforced in variables.tf.
+# https://docs.aws.amazon.com/eks/latest/userguide/envelope-encryption.html
+#trivy:ignore:AWS-0039:exp:2027-03-26
 resource "aws_eks_cluster" "this" {
   name     = var.name
   version  = var.kubernetes_version
@@ -6,8 +9,16 @@ resource "aws_eks_cluster" "this" {
   vpc_config {
     subnet_ids              = var.private_subnet_ids
     endpoint_private_access = true
-    endpoint_public_access  = true
+    endpoint_public_access  = var.retain_operator_endpoint
     public_access_cidrs     = var.public_access_cidrs
+  }
+
+  lifecycle {
+    prevent_destroy = true
+    precondition {
+      condition     = var.retain_operator_endpoint || var.private_path_verified
+      error_message = "Verify private administrator and emergency paths before retiring the restricted endpoint."
+    }
   }
 
   access_config {

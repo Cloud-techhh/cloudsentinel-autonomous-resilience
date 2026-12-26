@@ -1,6 +1,21 @@
 # Consolidated deployment review
 
-**Conditional approval held.** See the [security review](completion.md) for the outstanding independent decisions. The only proposed AWS changes are in `terraform/monitoring`. The local dashboard and simulation run without AWS deployment. Do not apply any historical KMS, RDS, FIS, healing or IAM bootstrap plans.
+**Conditional approval held.** See the [security review](completion.md) for the outstanding independent decisions. The monitoring plan and network changes have separate approval boundaries. The local dashboard and simulation run without AWS deployment. Do not apply any historical KMS, RDS, FIS, healing or IAM bootstrap plans.
+
+## Consolidated plan · 26 December 2026
+
+Two independently managed states produced **one creation, four in-place updates, zero deletions and zero replacements**. Plan binaries stay outside Git. No infrastructure has been changed.
+
+| Root | Planned changes | Incremental monthly cost |
+| --- | --- | --- |
+| Foundation | Update only map_public_ip_on_launch to false on both public subnets | No new billable resource |
+| Monitoring | Create one history table and update the collector and inline policy | Approximately $0.28 |
+
+The foundation refresh normalized an EKS access entry's tags from null to an empty map. No tag or access change is planned. The private subnets, NAT, routing, cluster and workers stay unchanged. Review launch templates and public load balancer dependencies before approving the two subnet changes. They affect future address assignment.
+
+The EKS module defaults to private access. A precondition requires a verified private administrator and emergency path before it allows a private-only plan. The review plan explicitly set retain_operator_endpoint=true and used the existing single IPv4 /32 from the verified cluster. Verify that address independently before any release. Public reachability from it remains a real exposure requiring independent acceptance until migration. Never set private_path_verified to bypass a failed preflight. A private-only migration requires its own plan and approval.
+
+## Monitoring detail
 
 | Address | Change | Purpose |
 | --- | --- | --- |

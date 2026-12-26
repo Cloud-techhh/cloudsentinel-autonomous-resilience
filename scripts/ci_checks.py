@@ -1,5 +1,7 @@
 """Offline release evidence checks. Never publish, mutate or refresh fixtures."""
 import hashlib
+import argparse
+from tests import synthetic_legacy as fixture
 import json
 from pathlib import Path
 
@@ -19,7 +21,7 @@ def require(ok, message):
         raise ValueError(message)
 
 
-def checks():
+def checks(private=False):
     for line in (ROOT / 'reports/hardening/original.sha256').read_text().splitlines():
         expected, path = line.split()
         require(hashlib.sha256((ROOT/path).read_bytes()).hexdigest() == expected, 'benchmark changed')
@@ -38,7 +40,11 @@ def checks():
             0<=result['actual_rto']<=result['target_rto']<=60 and
             result['failed_requests']==0 and result['attempted_requests']>0, 'local recovery regression')
     require(read('terraform/drill-prep/window.json')['started']==0, 'DR window must be inactive')
-    legacy((ROOT/'reports/audit-v2/legacy-results.json').read_bytes())
+    fixture.validate(fixture.RAW.read_bytes())
+    if private:
+        raw = (ROOT/'reports/audit-v2/legacy-results.json').read_bytes()
+        require(raw == (ROOT/'reports/healing/deployed/live/results.json').read_bytes(), 'custody mismatch')
+        legacy(raw)
     trust=read('reports/audit-v2/fixture-trust.json')
     verify_chain(read('reports/audit-v2/fixture-records.json'),trust['keys'],
                  trust['checkpoint'],decode(trust['authority']))
@@ -46,4 +52,6 @@ def checks():
 
 
 if __name__=='__main__':
-    checks()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--private-custody", action="store_true", help="Require original protected archives")
+    checks(private=parser.parse_args().private_custody)

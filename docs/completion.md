@@ -6,7 +6,7 @@
 
 ## Independent decisions required
 
-These are technical findings for the infrastructure owner and independent security reviewer. No acceptance is recorded here. All four scanner rules remain active. The scan reflects source configuration. Read-only EKS and EC2 observations below describe the live environment at review time.
+These are technical findings for the infrastructure owner and independent security reviewer. No acceptance is recorded here. The initial four findings are documented below with their live disposition. The scan reflects source configuration. Read-only EKS and EC2 observations below describe the live environment at review time.
 
 | Finding | Observed exposure and controls | Recommended disposition |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ These are technical findings for the infrastructure owner and independent securi
 | AWS-0164 · High · ap-south-1a | Auto-assignment is enabled. The single interface observed belonged to a NAT gateway. Neither cluster nor worker group selected this subnet. | True positive for future launches. A public address increases exposure where routing and security rules also permit traffic. Review launch dependencies before disabling assignment. |
 | AWS-0164 · High · ap-south-1b | Auto-assignment is enabled. No interfaces were observed. Cluster and workers use other subnets. | True positive for future launches. Absence of current interfaces does not prevent future exposure. Apply the same review independently. |
 
-The local EKS module now rejects empty lists, malformed input, broader networks and IPv6 entries for this IPv4-only operator boundary. Six isolated input checks passed. It still permits multiple individual addresses, so reviewers must check each address and control changes to the list. No public endpoint or routing change was made. The [subnet patch](review/subnet-defaults.patch) is for separate review only. It passed a dry application check. It is outside the approved monitoring plan. Review NAT, load balancer and launch dependencies first.
+The [consolidated plan](deployment.md) covers both remediated subnet definitions and the monitoring proposal. Seven boundary checks and four mocked EKS plans validate the source controls. The hosted scan assesses the private default. The retained live operator path requires independent disposition. See [CI](ci.md) for the scoped encryption false-positive review.
 
 Independent sign-off should identify each rule and affected resource, decision, evidence, approving identity, date, expiry, owner and remediation or recheck date. Require auditable disposition in the release gate. No repository-wide suppression is appropriate.
 
@@ -29,7 +29,7 @@ The modeled incremental cost is approximately **$0.28 per month** for two worker
 
 ## Test evidence
 
-- 233 tests passed with disposable TLS PostgreSQL. The sanitized sources also passed with private records temporarily supplied in an isolated directory.
+- 235 tests passed locally with disposable TLS PostgreSQL and synthetic evidence.
 - All nine views passed in Chromium at 1440×980 and 390×844. Keyboard graph selection, filters, simulated approval and verified recovery passed without external browser requests.
 - Collector ZIP checks, lifecycle and deduplication use local Moto. They provide no proof of live DynamoDB access. Benchmark, inactive DR and offline signature checks passed. See [CI evidence](ci.md).
 - Historical EKS recovery took 12.752 seconds with zero failures across 18 requests. The historical local PostgreSQL exercise measured 1.089622 seconds RTO and 1.441683 seconds RPO. The dashboard rehearsal models 38 seconds. Held-out recall of 35.65% misses the 80% target. Predictive output remains advisory.
@@ -40,6 +40,6 @@ This repository contains the sanitized source export. The original operator work
 
 From the original operator checkout use `python scripts/publication.py ../fresh-review` with Python 3.13+ to generate a new review directory. Review its entire file list before staging. The export replaces operational identifiers, includes selected de-identified and synthetic fixtures, and excludes state, plans, private history, database files, raw inventory, screenshots and operational configuration values. It is for code review and local simulation only. Never deploy placeholder identities.
 
-Two Gitleaks alerts matched oldKey and newKey in the synthetic rotation fixture. Both values match SHA-256 of the respective public DER keys. A third alert in private discovery evidence was excluded with the entire inventory. No secrets were identified in the reviewed export. Scanning cannot attest to unseen remote history. Keep legacy evidence checks mandatory in a protected checkout. A bare public checkout lacks the two byte-identical historical inputs. Its custody gate must stay closed. Never expose that material to pull-request code or commit it to satisfy CI.
+Two Gitleaks alerts matched oldKey and newKey in the synthetic rotation fixture. Both values match SHA-256 of the respective public DER keys. A third alert in private discovery evidence was excluded with the entire inventory. No secrets were identified in the reviewed export. Scanning cannot attest to unseen remote history. Keep legacy evidence checks mandatory in a protected checkout. Hosted validation uses synthetic inputs. Protected release validation requires the two original historical inputs. Never expose that material to pull-request code or commit it to satisfy CI.
 
 Production signing custody, restricted cluster operations, paid inference, live restoration and fault injection remain deferred. The cancelled drill remains inactive.

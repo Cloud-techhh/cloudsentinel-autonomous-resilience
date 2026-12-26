@@ -27,3 +27,4 @@ for root in terraform terraform/{dr,fis,healing,healing-admin,monitoring,recover
   terraform -chdir="$root" init -backend=false -input=false -no-color
   terraform -chdir="$root" validate -no-color
 done
+terraform -chdir=terraform test -no-color

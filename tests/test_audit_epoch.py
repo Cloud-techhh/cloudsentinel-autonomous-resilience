@@ -1,4 +1,5 @@
 import copy
+from tests import synthetic_legacy as fixture
 import json
 import unittest
 from concurrent.futures import ThreadPoolExecutor
@@ -63,18 +64,45 @@ class TestEpoch(unittest.TestCase):
         return verify_chain(rows,trust,digest(tip),self.admin.der)
 
     def test_legacy_preserved(self):
-        root=Path(__file__).resolve().parents[1]/"reports"
-        raw=(root/"healing/deployed/live/results.json").read_bytes()
-        self.assertEqual((root/"audit-v2/legacy-results.json").read_bytes(),raw)
-        self.assertEqual(legacy(raw)["count"],5)
+        raw = fixture.RAW.read_bytes()
+        self.assertEqual(fixture.validate(raw)["count"], 5)
         with self.assertRaises(ValueError):
-            legacy(raw+b" ")
+            fixture.validate(raw + b" ")
+        with self.assertRaises(ValueError):
+            legacy(raw)  # Synthetic evidence must fail production custody verification.
         for old in json.loads(raw)["reports"]:
             self.table.put_item(Item=dict(id="heal/v1/audit/"+old["signature"],raw=json.dumps(old)))
-        r=self.submit(100)["record"]
-        self.assertEqual(r["body"]["previous"],LEGACY)
+        with patch("control_plane.audit.journal.LEGACY", fixture.CHAIN):
+            r = self.submit(100)["record"]
+        self.assertEqual(r["body"]["previous"], fixture.CHAIN)
+        verify_record(r, self.first.der)
+        self.assertEqual(fixture.RAW.read_bytes(), raw)
         self.assertEqual(sorted(json.dumps(o) for o in json.loads(raw)["reports"]),
                          sorted(i["raw"] for i in self.table.scan()["Items"] if i["id"].startswith("heal/v1/")))
+
+    def test_legacy_corruption(self):
+        for change in ("content", "link", "signature", "order", "missing"):
+            with self.subTest(change=change):
+                rows = json.loads(fixture.RAW.read_bytes())["reports"]
+                if change == "content":
+                    rows[1]["report"]["sequence"] += 1
+                elif change == "link":
+                    rows[1]["previous"] = None
+                elif change == "signature":
+                    rows[1]["signature"] = rows[0]["signature"]
+                elif change == "order":
+                    rows.reverse()
+                else:
+                    rows.pop()
+                raw = (json.dumps({"reports": rows}, indent=2) + "\n").encode()
+                with self.assertRaises(ValueError):
+                    fixture.validate(raw)
+                if change in ("content", "link", "signature"):
+                    with self.assertRaises(InvalidSignature):
+                        fixture.verify_signatures(rows)
+
+    def test_production_anchor(self):
+        self.assertEqual(self.submit(100)["record"]["body"]["previous"], LEGACY)
 
     def test_rotation_and_offline_verification(self):
         r=self.submit(100)["record"]

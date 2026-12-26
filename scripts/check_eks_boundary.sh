@@ -21,3 +21,4 @@ check '["192.0.2.9/32","198.51.100.0/24"]' reject
 check '["::/32"]' reject
 check '["bad/32"]' reject
 check '[]' reject
+check '["192.0.2.9/32","198.51.100.2/32"]' reject

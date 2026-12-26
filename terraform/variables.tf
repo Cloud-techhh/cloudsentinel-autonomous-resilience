@@ -50,3 +50,15 @@ variable "eks_public_access_cidrs" {
   description = "Approved IPv4 operator egress addresses for the EKS public API endpoint (individual /32s)"
   type        = list(string)
 }
+
+variable "retain_operator_endpoint" {
+  description = "Explicitly retain the existing single-address operator endpoint during private migration"
+  type        = bool
+  default     = false
+}
+
+variable "private_path_verified" {
+  description = "Only set after independent verification of private administrator and emergency connectivity"
+  type        = bool
+  default     = false
+}
