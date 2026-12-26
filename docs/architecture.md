@@ -1,6 +1,10 @@
 # CloudSentinel Architecture
 
-## Architecture Overview
+![v1.0 control plane](showcase/09-architecture.png)
+
+The v1.0 monitoring deployment routes advisory events separately from recovery. See the [release boundaries](releases/v1.0.0.md). The sections below describe the broader design, including future integrations. FIS, paid inference and live recovery are disabled.
+
+## Reference design
 
 CloudSentinel is a resilience-control plane that observes a test workload, executes approved fault experiments, measures recovery behavior, invokes only predefined recovery workflows, and records evidence for learning and scoring.
 

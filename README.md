@@ -1,22 +1,20 @@
+![CloudSentinel v1.0 cover](docs/showcase/00-cover.png)
+
 # CloudSentinel — Autonomous Cloud Resilience & Disaster Recovery Control Plane
 
 AI-assisted cloud resilience platform featuring predictive failure detection, policy-governed self-healing, disaster recovery orchestration, dependency intelligence and continuous infrastructure monitoring.
 
-[Architecture](#architecture) · [Local demo](docs/demo.md) · [API](docs/operations-api.md) · [Security review](docs/completion.md) · [CI checks](https://github.com/Cloud-techhh/cloudsentinel-autonomous-resilience/actions)
+[Architecture](#architecture) · [Local demo](docs/demo.md) · [API](docs/operations-api.md) · [Security review](docs/release-security.md) · [CI checks](https://github.com/Cloud-techhh/cloudsentinel-autonomous-resilience/actions)
 
-## Verified GitHub Actions
+## Objectives
 
-[![Local Validation](https://github.com/Cloud-techhh/cloudsentinel-autonomous-resilience/actions/workflows/local-validation.yml/badge.svg?branch=main)](https://github.com/Cloud-techhh/cloudsentinel-autonomous-resilience/actions/workflows/local-validation.yml)
-[![Security and Dependency Validation](https://github.com/Cloud-techhh/cloudsentinel-autonomous-resilience/actions/workflows/security-validation.yml/badge.svg?branch=main)](https://github.com/Cloud-techhh/cloudsentinel-autonomous-resilience/actions/workflows/security-validation.yml)
+- Trace a worker health signal to its dependencies and incident history.
+- Rehearse a recovery decision with explicit approval, then verify readiness and integrity.
+- Compare recovery objectives with measured outcomes and keep simulated timing separate.
 
-On 26 December 2026 both hosted workflows passed for [`1a8a74f`](https://github.com/Cloud-techhh/cloudsentinel-autonomous-resilience/commit/1a8a74f75e9201bc48e17dcd6ef55b40d6b2beb1).
+![Operations overview with live AWS observations and labeled incident fixtures](docs/showcase/01-operations.png)
 
-| Hosted workflow | Verified result |
-| --- | --- |
-| [Local Validation](https://github.com/Cloud-techhh/cloudsentinel-autonomous-resilience/actions/runs/51978175545) | 235 tests passed, four mocked EKS plans passed, dashboard rehearsal and manifests passed |
-| [Security and Dependency Validation](https://github.com/Cloud-techhh/cloudsentinel-autonomous-resilience/actions/runs/51978175610) | Infrastructure defaults, two container images and four Python requirement sets passed |
-
-CI uses a signed synthetic fixture. Protected custody verification stays offline. **Monitoring is deployed. Foundation changes remain gated.** The default configuration uses a private EKS endpoint. The [operator plan](docs/deployment.md) preserves the current restricted endpoint pending independent review.
+[Browse the showcase](docs/showcase/README.md) · [Release notes](docs/releases/v1.0.0.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
 
 ## Capability status
 
@@ -50,6 +48,20 @@ Open [the dashboard](http://127.0.0.1:8765). The default view uses saved evidenc
 See the [terminal demo](docs/demo.md).
 
 ## Architecture
+
+![Monitoring, advisory, recovery and local simulation paths](docs/showcase/09-architecture.png)
+
+| Layer | Technology |
+| --- | --- |
+| Operations | Python, FastAPI, JavaScript, SVG and Playwright |
+| Monitoring | Amazon EKS, EC2 Auto Scaling, CloudWatch, EventBridge Scheduler and Prometheus |
+| Control plane | AWS Lambda, Step Functions, EventBridge and DynamoDB |
+| Recovery laboratory | Kubernetes, Kind, Docker, PostgreSQL, WAL archives and SQLite |
+| Advisory and assurance | Ollama, deterministic policy checks, cryptographic verification and synthetic fixtures |
+| Delivery | Terraform, Helm, GitHub Actions, Trivy and dependency audits |
+
+<details>
+<summary>Explore the component and incident flows</summary>
 
 ```mermaid
 flowchart LR
@@ -90,6 +102,25 @@ flowchart TD
   W --> U[Score and audit rehearsal]
 ```
 
+</details>
+
+## Dashboard showcase
+
+| Live infrastructure health | Selected worker and dependencies |
+| --- | --- |
+| [![AWS worker health](docs/showcase/02-monitoring.png)](docs/showcase/02-monitoring.png) | [![Interactive graph](docs/showcase/03-dependencies.png)](docs/showcase/03-dependencies.png) |
+| **Prediction and held-out benchmark** | **Archived Ollama recommendations** |
+| [![Worker saturation](docs/showcase/04-prediction.png)](docs/showcase/04-prediction.png) | [![Advisory analysis](docs/showcase/05-advisory.png)](docs/showcase/05-advisory.png) |
+| **Constructed incident examples** | **Historical and simulated recoveries** |
+| [![Incident timeline](docs/showcase/06-incidents.png)](docs/showcase/06-incidents.png) | [![Recovery metrics](docs/showcase/08-recovery.png)](docs/showcase/08-recovery.png) |
+
+<details>
+<summary>View the local self-healing simulation and verification timeline</summary>
+
+![Approval and modeled recovery](docs/showcase/07-self-healing.png)
+
+</details>
+
 ## Measured results
 
 | Evidence | Result | Interpretation |
@@ -101,6 +132,27 @@ flowchart TD
 | Regression | 235 passed with disposable TLS PostgreSQL | Includes offline audit, policy, telemetry and API checks |
 
 Live identifies the origin of a measurement. The console separately marks saved and stale captures. Synthetic events use constructed inputs. Simulated results use models. Missing readings remain unknown. Predictions and AI recommendations are advisory only.
+
+## Verified GitHub Actions
+
+[![Local Validation](https://github.com/Cloud-techhh/cloudsentinel-autonomous-resilience/actions/workflows/local-validation.yml/badge.svg?branch=main)](https://github.com/Cloud-techhh/cloudsentinel-autonomous-resilience/actions/workflows/local-validation.yml)
+[![Security and Dependency Validation](https://github.com/Cloud-techhh/cloudsentinel-autonomous-resilience/actions/workflows/security-validation.yml/badge.svg?branch=main)](https://github.com/Cloud-techhh/cloudsentinel-autonomous-resilience/actions/workflows/security-validation.yml)
+
+On 26 December 2026 both hosted workflows passed for [`bcbfe48`](https://github.com/Cloud-techhh/cloudsentinel-autonomous-resilience/commit/bcbfe488855d0f626cd09dcc751f33cf253d589b).
+
+| Hosted workflow | Verified result |
+| --- | --- |
+| [Local Validation](https://github.com/Cloud-techhh/cloudsentinel-autonomous-resilience/actions/runs/51980435326) | 235 tests passed, four mocked EKS plans passed, dashboard rehearsal and manifests passed |
+| [Security and Dependency Validation](https://github.com/Cloud-techhh/cloudsentinel-autonomous-resilience/actions/runs/51980435310) | Infrastructure defaults, two container images and four Python requirement sets passed |
+
+CI uses a signed synthetic fixture. Protected custody verification stays offline. **Monitoring is deployed. Foundation changes remain gated.** The default configuration uses a private EKS endpoint. The [operator plan](docs/deployment.md) preserves the current restricted endpoint pending independent review.
+
+<details>
+<summary>View the hosted workflow evidence and test log excerpt</summary>
+
+![GitHub Actions evidence sheet rendered from the API](docs/showcase/10-actions.png)
+
+</details>
 
 ## Monitoring release
 
