@@ -1,12 +1,19 @@
-# CloudSentinel
+# CloudSentinel — Autonomous Cloud Resilience & Disaster Recovery Control Plane
 
-> Source review copy with placeholder identifiers. Do not deploy. Private evidence, credentials, state and plans are excluded. The full custody gate requires the protected checkout. Saved telemetry is de-identified.
+AI-assisted cloud resilience platform featuring predictive failure detection, policy-governed self-healing, disaster recovery orchestration, dependency intelligence and continuous infrastructure monitoring.
 
-A resilience engineering platform for investigating infrastructure health, rehearsing recovery and checking transaction integrity. The local operations console brings together EKS telemetry, dependency analysis, incident timelines, advisory recommendations, recovery history, costs and audit evidence.
+[Architecture](#architecture) · [Local demo](docs/demo.md) · [API](docs/operations-api.md) · [Security review](docs/completion.md) · [CI checks](../../actions)
 
-**[Completion report](docs/completion.md)** · Local rehearsal verified · AWS deployment held for independent security review
+## Capability status
 
+| Mode | What you can verify |
+| --- | --- |
+| Live in the original environment | Authorized read-only EKS worker discovery, Auto Scaling capacity and CloudWatch metrics. This checkout displays de-identified saved observations by default. |
+| Historical measurements | EKS pod replacement and local PostgreSQL recovery were measured separately. Private transaction ledgers and audit exports stay outside Git. |
+| Local simulation | Explore dependency impact, classify a crash loop, review the recommendation, approve or deny an in-memory recovery and verify the modeled outcome. |
+| Deferred or gated | Cloud remediation, production signing, restricted Kubernetes operations, live RDS restoration, FIS and paid inference remain disabled or deferred. Persistent telemetry history awaits approval. |
 
+**Safety boundary** — AI is advisory only. This sanitized repository uses placeholder infrastructure identifiers. Keep deployment and recovery credentials out of this checkout. The private evidence gate requires protected validation.
 
 ## Run locally
 
