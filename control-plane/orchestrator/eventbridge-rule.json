@@ -1,0 +1,21 @@
+{
+  "Type": "AWS::Events::Rule",
+  "Properties": {
+    "State": "DISABLED",
+    "EventPattern": {
+      "source": ["cloudsentinel.dev"],
+      "detail-type": ["CloudSentinel Incident v1"],
+      "detail": {
+        "workload": ["cloudsentinel-test-workload"],
+        "signal": ["pod-termination","health-failure","data-loss"],
+        "provider": ["kubernetes-simulation","aws-fis"]
+      }
+    },
+    "Targets": [{
+      "Id": "Recovery",
+      "Arn": {"Ref": "RecoveryStateMachineArn"},
+      "RoleArn": {"Ref": "EventBridgeTargetRoleArn"},
+      "RetryPolicy": {"MaximumEventAgeInSeconds": 300, "MaximumRetryAttempts": 2}
+    }]
+  }
+}

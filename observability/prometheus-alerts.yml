@@ -1,0 +1,41 @@
+groups:
+  - name: cloudsentinel-rules
+    interval: 30s
+    rules:
+      - alert: CloudSentinelRTOBreach
+        expr: cloudsentinel_actual_rto_seconds > cloudsentinel_target_rto_seconds
+        for: 1m
+        labels:
+          severity: warning
+          team: resilience
+        annotations:
+          summary: "CloudSentinel RTO target breached"
+          description: "Actual RTO is greater than the target RTO for at least one minute."
+
+      - alert: CloudSentinelReplicaLoss
+        expr: kube_deployment_status_replicas_ready{deployment="cloudsentinel-test-workload"} < 2
+        for: 30s
+        labels:
+          severity: critical
+          team: resilience
+        annotations:
+          summary: "CloudSentinel workload replicas are unhealthy"
+          description: "Fewer than two CloudSentinel workload replicas are Ready."
+
+      - alert: CloudSentinelFailedRequests
+        expr: increase(cloudsentinel_failed_requests_total[5m]) > 0
+        for: 30s
+        labels:
+          severity: warning
+          team: resilience
+        annotations:
+          summary: "CloudSentinel synthetic requests are failing"
+
+      - alert: CloudSentinelExperimentFailed
+        expr: increase(cloudsentinel_experiment_fail_total[15m]) > 0
+        for: 1m
+        labels:
+          severity: warning
+          team: resilience
+        annotations:
+          summary: "A CloudSentinel resilience experiment failed"

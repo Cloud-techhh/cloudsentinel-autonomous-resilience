@@ -1,0 +1,45 @@
+services:
+  control-plane:
+    build:
+      context: .
+      dockerfile: control-plane/api/Dockerfile
+    environment:
+      CLOUDSENTINEL_DATABASE: /data/cloudsentinel.db
+      CLOUDSENTINEL_AUDIT_SECRET: local-only-development-secret
+      CLOUDSENTINEL_API_KEY: local-development-api-key
+      CLOUDSENTINEL_RATE_LIMIT: "120"
+      CLOUDSENTINEL_RATE_WINDOW_SECONDS: "60"
+    volumes:
+      - control-plane-data:/data
+    ports:
+      - "8080:8080"
+
+  test-workload:
+    build:
+      context: ./app/test-workload
+    ports:
+      - "8001:8000"
+
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    volumes:
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./observability/prometheus-alerts.yml:/etc/prometheus/prometheus-alerts.yml:ro
+    ports:
+      - "9090:9090"
+
+  grafana:
+    image: grafana/grafana:11.5.2
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: local-only
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./observability/grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./observability/grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./observability/grafana/provisioning/dashboards/cloudsentinel-dashboard.json:/var/lib/grafana/dashboards/cloudsentinel-dashboard.json:ro
+    ports:
+      - "3000:3000"
+
+volumes:
+  control-plane-data:

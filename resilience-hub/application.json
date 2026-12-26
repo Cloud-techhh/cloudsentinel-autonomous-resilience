@@ -1,0 +1,14 @@
+{
+  "applicationId": "cloudsentinel-test-workload",
+  "environment": "dev",
+  "platform": "eks",
+  "component": "cloudsentinel-test-workload",
+  "serviceTier": "test",
+  "owner": "platform-resilience",
+  "resiliencePolicy": "cloudsentinel-dev-v1",
+  "healthEndpoints": ["/health", "/ready", "/api/test"],
+  "measurementSource": "prometheus-and-kubernetes-events",
+  "historySource": "dynamodb-placeholder",
+  "aiEnabled": false,
+  "status": "planned-not-onboarded"
+}

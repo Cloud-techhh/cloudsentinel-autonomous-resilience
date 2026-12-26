@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CloudSentinel telemetry dashboard page",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion","asOf","view","rows","nextCursor"],
+  "properties": {
+    "schemaVersion": {"const":"cloudsentinel.telemetry.v1"},
+    "asOf": {"type":"integer","minimum":1},
+    "view":{"enum":["state","event"]},
+    "nextCursor":{"type":["string","null"]},
+    "rows":{"type":"array","maxItems":100,"items":{"$ref":"#/$defs/row"}}
+  },
+  "allOf":[
+    {"if":{"properties":{"view":{"const":"event"}}},"then":{"properties":{"rows":{"items":{"required":["transition"],"properties":{"incidentId":{"type":"string"}}}}}}},
+    {"if":{"properties":{"view":{"const":"state"}}},"then":{"properties":{"rows":{"items":{"not":{"required":["transition"]}}}}}}
+  ],
+  "$defs": {
+    "row": {
+      "type":"object",
+      "additionalProperties":false,
+      "required":["schemaVersion","evidenceType","environment","resource","source","metric","value","unit","health","impactWaves","observedAt","sampledAt","assessmentSigned","advisoryOnly","status","incidentId","openedAt","severity","resolvedAt"],
+      "properties":{
+        "schemaVersion":{"const":"cloudsentinel.telemetry.v1"},
+        "evidenceType":{"enum":["live","synthetic","simulated"]},
+        "environment":{"enum":["cloudsentinel-dev","local"]},
+        "source":{"enum":["cloudwatch","eks-asg","prometheus-local"]},
+        "resource":{"type":"string","minLength":1},
+        "metric":{"enum":["CPUUtilization","StatusCheckFailed","HealthyCapacity","ScrapeUnavailable"]},
+        "value":{"type":["number","null"],"minimum":0,"maximum":100},
+        "unit":{"const":"percent"},
+        "health":{"enum":["healthy","critical","warning","unknown","hold"]},
+        "observedAt":{"type":"integer","minimum":1},
+        "sampledAt":{"type":["integer","null"]},
+        "impactWaves":{"type":"array","items":{"type":"array","items":{"type":"string"}}},
+        "assessmentSigned":{"const":false},
+        "advisoryOnly":{"const":true},
+        "status":{"enum":["idle","open","resolved"]},
+        "incidentId":{"type":["string","null"],"pattern":"^telemetry-[0-9a-f]{32}$"},
+        "openedAt":{"type":["integer","null"]},
+        "resolvedAt":{"type":["integer","null"]},
+        "severity":{"enum":["warning","critical",null]},
+        "transition":{"enum":["opened","severity-changed","resolved"]}
+      }
+    }
+  }
+}

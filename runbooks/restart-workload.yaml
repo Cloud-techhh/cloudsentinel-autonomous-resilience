@@ -1,0 +1,14 @@
+id: restart-workload
+description: Restart one bounded workload pod or workload process.
+risk: medium
+requiresHumanApproval: true
+execution:
+  mode: predefined
+  steps:
+    - verify_target_is_approved
+    - restart_named_workload
+    - verify_replicas
+forbidden:
+  - arbitrary-shell
+  - arbitrary-aws-api-call
+  - commands-from-ai-output

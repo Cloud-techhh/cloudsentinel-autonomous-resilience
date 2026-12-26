@@ -1,0 +1,3 @@
+-r requirements-operations.txt
+-r control-plane/orchestrator/requirements-test.txt
+pyyaml>=6,<7

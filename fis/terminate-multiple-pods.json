@@ -1,0 +1,37 @@
+{
+  "name": "cloudsentinel-terminate-multiple-pods-dev",
+  "description": "Safely terminate at most two test workload pods while retaining at least one Ready replica. Design only; not executable.",
+  "executionEnabled": false,
+  "targets": {
+    "workloadPods": {
+      "resourceType": "aws:eks:pod",
+      "selectionMode": "COUNT",
+      "count": 2,
+      "namespace": "default",
+      "deployment": "cloudsentinel-test-workload",
+      "maximumTargets": 2
+    }
+  },
+  "actions": {
+    "terminateSelectedPods": {
+      "actionId": "cloudsentinel:terminate-kubernetes-pod",
+      "parameters": {"selection": "COUNT", "count": 2},
+      "startAfter": []
+    }
+  },
+  "stopConditions": [
+    {"type": "readyReplicasBelow", "minimum": 1},
+    {"type": "durationSecondsExceeded", "maximum": 60},
+    {"type": "nodeNotReady"},
+    {"type": "clusterControlPlaneUnavailable"}
+  ],
+  "rollback": {
+    "abortAction": "stop selecting targets and stop experiment",
+    "recoveryAction": "verify-replicas"
+  },
+  "guardrails": {
+    "humanApprovalRequired": true,
+    "environmentAllowlist": ["dev"],
+    "minimumDeploymentReplicas": 3
+  }
+}

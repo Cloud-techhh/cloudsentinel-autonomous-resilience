@@ -1,0 +1,57 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DedicatedCustodian",
+      "Effect": "Allow",
+      "Principal": {"AWS": "arn:aws:iam::000000000000:role/cloudsentinel-dev-audit-custodian"},
+      "Action": ["kms:DescribeKey", "kms:GetKeyPolicy", "kms:GetKeyRotationStatus", "kms:ListResourceTags", "kms:ListGrants", "kms:PutKeyPolicy", "kms:DisableKey", "kms:CancelKeyDeletion", "kms:ScheduleKeyDeletion"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "EmergencyDisableOnly",
+      "Effect": "Allow",
+      "Principal": {"AWS":"arn:aws:iam::000000000000:user/cloudsentinel-admin"},
+      "Action": ["kms:DescribeKey", "kms:DisableKey"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AssessmentPublicKey",
+      "Effect": "Allow",
+      "Principal": {"AWS":"arn:aws:iam::000000000000:role/cloudsentinel-dev-healing-assess"},
+      "Action": "kms:GetPublicKey",
+      "Resource": "*"
+    },
+    {
+      "Sid": "FreezeUseAndGrants",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": ["kms:Sign", "kms:EnableKey", "kms:CreateGrant"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RestrictAdministration",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": ["kms:PutKeyPolicy", "kms:ScheduleKeyDeletion", "kms:CancelKeyDeletion"],
+      "Resource": "*",
+      "Condition": {"ArnNotEquals":{"aws:PrincipalArn":"arn:aws:iam::000000000000:role/cloudsentinel-dev-audit-custodian"}}
+    },
+    {
+      "Sid": "NoPolicyLockoutBypass",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "kms:PutKeyPolicy",
+      "Resource": "*",
+      "Condition": {"Bool":{"kms:BypassPolicyLockoutSafetyCheck":"true"}}
+    },
+    {
+      "Sid": "FullDeletionWindow",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "kms:ScheduleKeyDeletion",
+      "Resource": "*",
+      "Condition": {"NumericNotEquals":{"kms:ScheduleKeyDeletionPendingWindowInDays":"30"}}
+    }
+  ]
+}

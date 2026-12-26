@@ -1,0 +1,8 @@
+**
+!control-plane/
+!control-plane/**/*.py
+!control-plane/**/*.json
+!control-plane/**/*.md
+!app/
+!app/test-workload/
+!app/test-workload/requirements.txt

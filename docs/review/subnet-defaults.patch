@@ -1,0 +1,8 @@
+--- a/terraform/modules/vpc/main.tf
++++ b/terraform/modules/vpc/main.tf
+@@ -23,4 +23,4 @@
+   cidr_block              = local.public_cidrs[count.index]
+-  map_public_ip_on_launch = true
++  map_public_ip_on_launch = false
+
+   tags = {

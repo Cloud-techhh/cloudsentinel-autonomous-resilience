@@ -1,0 +1,86 @@
+name: Local Validation
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+env:
+  AWS_EC2_METADATA_DISABLED: 'true'
+  AWS_DEFAULT_REGION: ap-south-1
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements-ci.txt && python -m pip check
+      - run: make PYTHON=python lint
+      - name: Collector package smoke test
+        run: |
+          python terraform/monitoring/package.py
+          PYTHONPATH="$PWD/terraform/monitoring/collector.zip" python tests/check_telemetry_package.py
+      - name: Desktop and mobile rehearsal
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python -m uvicorn control_plane.operations:app --host 127.0.0.1 --port 8765 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8765/ >/dev/null
+          python scripts/check_dashboard.py
+      - name: Parse source JSON and YAML
+        run: |
+          python - <<'PY'
+          import json, subprocess, yaml
+          from pathlib import Path
+          paths = subprocess.check_output(['git','ls-files','-z']).decode().split('\0')
+          for name in filter(None, paths):
+              path=Path(name)
+              if path.suffix=='.json':
+                  json.loads(path.read_text())
+              if path.suffix in ('.yaml','.yml') and '/templates/' not in name:
+                  list(yaml.safe_load_all(path.read_text()))
+          PY
+      - name: Disposable PostgreSQL TLS integration
+        run: sh scripts/test_dr_execution.sh --all
+      - name: Recovery, audit and predictive regression gates
+        run: python -m scripts.ci_checks
+  terraform:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.15.5
+          terraform_wrapper: false
+      - run: sh scripts/check_eks_boundary.sh
+      - run: bash scripts/ci_terraform.sh
+  manifests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: azure/setup-helm@v4
+        with:
+          version: v3.17.0
+      - run: |
+          docker compose config --quiet
+          make helm
+          kubectl kustomize app/heal-observer > "$RUNNER_TEMP/observer.yaml"
+          node --check dashboard/dashboard.js
+  readiness:
+    needs: [regression, terraform, manifests]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Local gates passed. Require independent security checks and deployment approval."

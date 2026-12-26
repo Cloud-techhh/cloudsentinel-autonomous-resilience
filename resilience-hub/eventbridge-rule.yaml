@@ -1,0 +1,18 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Skeleton for future CloudSentinel resilience events (not deployed)
+
+Resources:
+  CloudSentinelTestEvents:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: cloudsentinel-test-events
+      Description: Skeleton for resilience lifecycle events
+      EventPattern:
+        source:
+          - cloudsentinel.resilience
+        detail-type:
+          - ExperimentStarted
+          - RecoveryRequested
+          - RecoveryVerified
+          - ExperimentStopped
+      State: DISABLED

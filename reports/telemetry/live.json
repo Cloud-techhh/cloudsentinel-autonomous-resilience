@@ -1,0 +1,209 @@
+{
+  "observed": 1798284000,
+  "graph": {
+    "nodes": {
+      "capacity:cloudsentinel-dev": {
+        "boundary": true
+      },
+      "i-00000000000000001": {},
+      "az:ap-south-1b": {
+        "singleton": "Single availability zone"
+      },
+      "i-00000000000000002": {},
+      "az:ap-south-1a": {
+        "singleton": "Single availability zone"
+      }
+    },
+    "edges": [
+      {
+        "consumer": "capacity:cloudsentinel-dev",
+        "dependency": "i-00000000000000001",
+        "evidence": "autoscaling:DescribeAutoScalingGroups/eks-cloudsentinel-dev-workers-00000000-0000-4000-8000-000000000000/i-00000000000000001",
+        "group": "workers",
+        "context": false
+      },
+      {
+        "consumer": "i-00000000000000001",
+        "dependency": "az:ap-south-1b",
+        "evidence": "autoscaling:DescribeAutoScalingGroups/eks-cloudsentinel-dev-workers-00000000-0000-4000-8000-000000000000/i-00000000000000001/AvailabilityZone",
+        "group": null,
+        "context": false
+      },
+      {
+        "consumer": "capacity:cloudsentinel-dev",
+        "dependency": "i-00000000000000002",
+        "evidence": "autoscaling:DescribeAutoScalingGroups/eks-cloudsentinel-dev-workers-00000000-0000-4000-8000-000000000000/i-00000000000000002",
+        "group": "workers",
+        "context": false
+      },
+      {
+        "consumer": "i-00000000000000002",
+        "dependency": "az:ap-south-1a",
+        "evidence": "autoscaling:DescribeAutoScalingGroups/eks-cloudsentinel-dev-workers-00000000-0000-4000-8000-000000000000/i-00000000000000002/AvailabilityZone",
+        "group": null,
+        "context": false
+      }
+    ],
+    "gaps": []
+  },
+  "risks": [
+    {
+      "node": "i-00000000000000001",
+      "observation": {
+        "state": "normal",
+        "current": 2.3016516201181574,
+        "anomaly": false,
+        "robustZ": -0.04,
+        "changePoint": false,
+        "ewma": 2.378,
+        "plateau": true,
+        "confidence": 0.463,
+        "clear": true,
+        "slopePerMinute": -0.001,
+        "forecastSeconds": null,
+        "sustained": false,
+        "observedAt": 1798283700
+      },
+      "score": 1,
+      "factors": {
+        "criticality": 0,
+        "history": 0,
+        "telemetry": 1
+      },
+      "pastFailures": 0,
+      "historyCount": 0,
+      "impactWaves": [],
+      "singlePoint": false,
+      "metric": "CPUUtilization"
+    },
+    {
+      "node": "i-00000000000000002",
+      "observation": {
+        "state": "normal",
+        "current": 2.8749893038372725,
+        "anomaly": false,
+        "robustZ": 0.0,
+        "changePoint": false,
+        "ewma": 2.811,
+        "plateau": true,
+        "confidence": 0.641,
+        "clear": true,
+        "slopePerMinute": 0.005,
+        "forecastSeconds": null,
+        "sustained": false,
+        "observedAt": 1798283700
+      },
+      "score": 1,
+      "factors": {
+        "criticality": 0,
+        "history": 0,
+        "telemetry": 1
+      },
+      "pastFailures": 0,
+      "historyCount": 0,
+      "impactWaves": [],
+      "singlePoint": false,
+      "metric": "CPUUtilization"
+    }
+  ],
+  "readings": [
+    {
+      "schemaVersion": "cloudsentinel.telemetry.v1",
+      "evidenceType": "live",
+      "source": "eks-asg",
+      "environment": "cloudsentinel-dev",
+      "resource": "cloudsentinel-dev-workers",
+      "metric": "HealthyCapacity",
+      "observedAt": 1798284000,
+      "sampledAt": 1798284000,
+      "value": 100,
+      "unit": "percent",
+      "health": "healthy",
+      "impactWaves": [],
+      "assessmentSigned": false,
+      "advisoryOnly": true
+    },
+    {
+      "schemaVersion": "cloudsentinel.telemetry.v1",
+      "evidenceType": "live",
+      "source": "cloudwatch",
+      "environment": "cloudsentinel-dev",
+      "resource": "i-00000000000000001",
+      "metric": "CPUUtilization",
+      "observedAt": 1798284000,
+      "sampledAt": 1798283700,
+      "value": 2.3016516201181574,
+      "unit": "percent",
+      "health": "healthy",
+      "impactWaves": [],
+      "assessmentSigned": false,
+      "advisoryOnly": true
+    },
+    {
+      "schemaVersion": "cloudsentinel.telemetry.v1",
+      "evidenceType": "live",
+      "source": "cloudwatch",
+      "environment": "cloudsentinel-dev",
+      "resource": "i-00000000000000001",
+      "metric": "StatusCheckFailed",
+      "observedAt": 1798284000,
+      "sampledAt": 1798283700,
+      "value": 0.0,
+      "unit": "percent",
+      "health": "healthy",
+      "impactWaves": [],
+      "assessmentSigned": false,
+      "advisoryOnly": true
+    },
+    {
+      "schemaVersion": "cloudsentinel.telemetry.v1",
+      "evidenceType": "live",
+      "source": "cloudwatch",
+      "environment": "cloudsentinel-dev",
+      "resource": "i-00000000000000002",
+      "metric": "CPUUtilization",
+      "observedAt": 1798284000,
+      "sampledAt": 1798283700,
+      "value": 2.8749893038372725,
+      "unit": "percent",
+      "health": "healthy",
+      "impactWaves": [],
+      "assessmentSigned": false,
+      "advisoryOnly": true
+    },
+    {
+      "schemaVersion": "cloudsentinel.telemetry.v1",
+      "evidenceType": "live",
+      "source": "cloudwatch",
+      "environment": "cloudsentinel-dev",
+      "resource": "i-00000000000000002",
+      "metric": "StatusCheckFailed",
+      "observedAt": 1798284000,
+      "sampledAt": 1798283700,
+      "value": 0.0,
+      "unit": "percent",
+      "health": "healthy",
+      "impactWaves": [],
+      "assessmentSigned": false,
+      "advisoryOnly": true
+    }
+  ],
+  "evidenceType": "live",
+  "localProbe": {
+    "schemaVersion": "cloudsentinel.telemetry.v1",
+    "evidenceType": "live",
+    "source": "prometheus-local",
+    "environment": "local",
+    "resource": "local:cloudsentinel-test-workload",
+    "metric": "ScrapeUnavailable",
+    "observedAt": 1798284037,
+    "sampledAt": 1798284037,
+    "value": 0.0,
+    "unit": "percent",
+    "health": "healthy",
+    "impactWaves": [],
+    "assessmentSigned": false,
+    "advisoryOnly": true
+  },
+  "retrievedAt": 1798284038
+}

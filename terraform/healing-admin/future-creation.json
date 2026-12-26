@@ -1,0 +1,47 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid":"CreateOnlyThisKeyClass",
+      "Effect":"Allow",
+      "Resource":"*",
+      "Action":"kms:CreateKey",
+      "Condition":{
+        "StringEquals":{
+          "aws:RequestedRegion":"ap-south-1",
+          "aws:RequestTag/Project":"CloudSentinel",
+          "aws:RequestTag/Environment":"dev",
+          "aws:RequestTag/ManagedBy":"Terraform",
+          "aws:RequestTag/Purpose":"HealingAuditV1",
+          "kms:KeySpec":"ECC_NIST_P256",
+          "kms:KeyUsage":"SIGN_VERIFY",
+          "kms:KeyOrigin":"AWS_KMS"
+        },
+        "Bool":{"kms:MultiRegion":"false"}
+      }
+    },
+    {
+      "Sid":"RequiredCreationTags",
+      "Effect":"Allow",
+      "Action":"kms:TagResource",
+      "Resource":"arn:aws:kms:ap-south-1:000000000000:key/*",
+      "Condition":{
+        "StringEquals":{"aws:RequestTag/Purpose":"HealingAuditV1","aws:RequestTag/Project":"CloudSentinel","aws:RequestTag/Environment":"dev","aws:RequestTag/ManagedBy":"Terraform"},
+        "ForAllValues:StringEquals":{"aws:TagKeys":["Project","Environment","ManagedBy","Purpose"]}
+      }
+    },
+    {
+      "Sid":"NeverBypassLockout",
+      "Effect":"Deny",
+      "Action":["kms:CreateKey","kms:PutKeyPolicy"],
+      "Resource":"*",
+      "Condition":{"Bool":{"kms:BypassPolicyLockoutSafetyCheck":"true"}}
+    },
+    {
+      "Sid":"NoSignerOrIAMAdministration",
+      "Effect":"Deny",
+      "Action":["iam:*","sts:AssumeRole","kms:Sign","kms:EnableKey","kms:CreateGrant","kms:Verify"],
+      "Resource":"*"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+[
+  {
+    "body": {
+      "epoch": "cloudsentinel-healing-v2",
+      "scope": "cloudsentinel-dev/cloudsentinel-heal-test/cloudsentinel-test-workload",
+      "algorithm": "ECDSA_SHA_256",
+      "keyId": "df974654de2bc38232223755ccb86874ca889a1b3b79aea6e0b109f7474549e9",
+      "version": 1,
+      "sequence": 1,
+      "previous": "52e77a4356f4b7cc9368439f44e31a01ea7d20d7a1e7a6239cf074f0e81b9fdb",
+      "kind": "assessment",
+      "payload": {
+        "kind": "CrashLoopBackOff",
+        "action": "restart-workload",
+        "target": "b",
+        "impact": [],
+        "saturation": [],
+        "forecasts": {
+          "cpu": "unknown",
+          "memory": "unknown"
+        },
+        "scope": "cloudsentinel-dev/cloudsentinel-heal-test/cloudsentinel-test-workload",
+        "uid": "deploy",
+        "generation": 3,
+        "observed": 100,
+        "evidence": "1cfea027e587ea26a157cd9d848d7ab4d329be28464639f88908711b51954d87",
+        "advisoryOnly": true,
+        "episode": "b7f2354e5ff81ac6acb8d1279b435e00d1fb525378fd451cfc1346cb0ab8da2e",
+        "opened": 100,
+        "incidentId": "heal-3789e49350c10d20a599dd1befe7aab0"
+      },
+      "cursor": {
+        "observed": 100,
+        "episode": "b7f2354e5ff81ac6acb8d1279b435e00d1fb525378fd451cfc1346cb0ab8da2e",
+        "opened": 100
+      }
+    },
+    "signature": "MEUCIQDzmBM/mBDeL6LAG3xHKM/OfFRPiJWuZyNIOuQ33YQDzAIgX1idQt59cjrFEAHZOzmPyE241WVyie43PZFFCtylh24="
+  },
+  {
+    "body": {
+      "epoch": "cloudsentinel-healing-v2",
+      "scope": "cloudsentinel-dev/cloudsentinel-heal-test/cloudsentinel-test-workload",
+      "algorithm": "ECDSA_SHA_256",
+      "keyId": "09402183fa72337b16e091598a16590d7d46cf71e7daf98c1d43c5df16ccca4d",
+      "version": 2,
+      "sequence": 2,
+      "previous": "5504d830fad2bdf8c04b9c2c0537a2acf07cdaa9df4e47b42059f5d4952e2508",
+      "kind": "rotation",
+      "payload": {
+        "oldKey": "df974654de2bc38232223755ccb86874ca889a1b3b79aea6e0b109f7474549e9",
+        "newKey": "09402183fa72337b16e091598a16590d7d46cf71e7daf98c1d43c5df16ccca4d",
+        "version": 2,
+        "previous": "5504d830fad2bdf8c04b9c2c0537a2acf07cdaa9df4e47b42059f5d4952e2508",
+        "authorization": "MEUCIFskVhseXUyi+YMbSDtgP+TLjp11cOx2eZGGj7C2q8klAiEAgzhx1OWw1NF9ldLN4N0+vZ/DnIsJH2NPtfk/tIV7uNU="
+      },
+      "cursor": {
+        "episode": "b7f2354e5ff81ac6acb8d1279b435e00d1fb525378fd451cfc1346cb0ab8da2e",
+        "observed": 100,
+        "opened": 100
+      }
+    },
+    "signature": "MEUCIQDTuMsRx+kpEd4jGfZVVb2iIakRkjG0+XyWQFXztyLmcwIgAVTkRtQhOGdIujKTHnzoXtezNfYs9qcC/ExMYsBmMgY="
+  },
+  {
+    "body": {
+      "epoch": "cloudsentinel-healing-v2",
+      "scope": "cloudsentinel-dev/cloudsentinel-heal-test/cloudsentinel-test-workload",
+      "algorithm": "ECDSA_SHA_256",
+      "keyId": "09402183fa72337b16e091598a16590d7d46cf71e7daf98c1d43c5df16ccca4d",
+      "version": 2,
+      "sequence": 3,
+      "previous": "7d7f3b6773ebbc8bc98f02cf96e0956a882ac4342c8e608d27b32b567ca9c96a",
+      "kind": "assessment",
+      "payload": {
+        "kind": "CrashLoopBackOff",
+        "action": "restart-workload",
+        "target": "b",
+        "impact": [],
+        "saturation": [],
+        "forecasts": {
+          "cpu": "unknown",
+          "memory": "unknown"
+        },
+        "scope": "cloudsentinel-dev/cloudsentinel-heal-test/cloudsentinel-test-workload",
+        "uid": "deploy",
+        "generation": 3,
+        "observed": 120,
+        "evidence": "56e127773679cc36a8c503f8439a6002647e3a4e45166add2cb29919834af237",
+        "advisoryOnly": true,
+        "episode": "b7f2354e5ff81ac6acb8d1279b435e00d1fb525378fd451cfc1346cb0ab8da2e",
+        "opened": 100,
+        "incidentId": "heal-3789e49350c10d20a599dd1befe7aab0"
+      },
+      "cursor": {
+        "observed": 120,
+        "episode": "b7f2354e5ff81ac6acb8d1279b435e00d1fb525378fd451cfc1346cb0ab8da2e",
+        "opened": 100
+      }
+    },
+    "signature": "MEQCIBl4Cj1zKM4nGs3a7/1FIIvk/aA8JsZ7/iMgJa3+0Vi0AiBSyC579HuXZmyW1XK3sR09dUHdqoIiifK8qkbvjSZ4gg=="
+  }
+]

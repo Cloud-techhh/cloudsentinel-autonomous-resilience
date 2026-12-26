@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "mode": "allowlist",
+  "runbooks": {
+    "restart-workload": {
+      "description": "Restart one workload pod or bounded workload process",
+      "risk": "medium",
+      "requiresHumanApproval": true,
+      "actions": [
+        {"type": "restart_named_workload", "target": "cloudsentinel-test-workload"}
+      ]
+    },
+    "verify-replicas": {
+      "description": "Verify all required workload replicas are Ready",
+      "risk": "low",
+      "requiresHumanApproval": false,
+      "actions": [
+        {"type": "verify_ready_replicas", "target": "cloudsentinel-test-workload", "minimum": 2}
+      ]
+    },
+    "verify-health-endpoint": {
+      "description": "Verify the configured service health endpoint",
+      "risk": "low",
+      "requiresHumanApproval": false,
+      "actions": [
+        {"type": "verify_health_endpoint", "target": "cloudsentinel-test-workload", "endpoint": "/ready"}
+      ]
+    },
+    "mark-recovery-failed": {
+      "description": "Stop the recovery workflow and record failure",
+      "risk": "low",
+      "requiresHumanApproval": false,
+      "actions": [
+        {"type": "mark_recovery_failed", "target": "experiment"}
+      ]
+    },
+    "restore-data-snapshot": {
+      "description": "Restore a predefined data snapshot through an approved future runbook",
+      "risk": "high",
+      "requiresHumanApproval": true,
+      "actions": [
+        {"type": "restore_named_snapshot", "target": "cloudsentinel-test-data"}
+      ]
+    }
+  }
+}

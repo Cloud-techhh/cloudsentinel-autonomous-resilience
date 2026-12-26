@@ -1,0 +1,1766 @@
+{
+  "seed": 70199,
+  "windows": 350,
+  "tp": 41,
+  "tn": 176,
+  "fp": 9,
+  "fn": 74,
+  "abstained": 50,
+  "missedDuringAbstention": 33,
+  "accuracy": 0.7233333333333334,
+  "recall": 0.3565217391304348,
+  "falsePositiveRate": 0.04864864864864865,
+  "medianLeadSeconds": 360,
+  "cases": [
+    {
+      "kind": "ramp",
+      "outcome": "tp",
+      "actualLeadSeconds": 300
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tp",
+      "actualLeadSeconds": 240
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tp",
+      "actualLeadSeconds": 420
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tp",
+      "actualLeadSeconds": 420
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tp",
+      "actualLeadSeconds": 360
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tp",
+      "actualLeadSeconds": 360
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tp",
+      "actualLeadSeconds": 420
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tp",
+      "actualLeadSeconds": 480
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tp",
+      "actualLeadSeconds": 180
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tp",
+      "actualLeadSeconds": 420
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tp",
+      "actualLeadSeconds": 180
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tp",
+      "actualLeadSeconds": 480
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tp",
+      "actualLeadSeconds": 540
+    },
+    {
+      "kind": "ramp",
+      "outcome": "fn",
+      "actualLeadSeconds": 540
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tp",
+      "actualLeadSeconds": 480
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tp",
+      "actualLeadSeconds": 540
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tp",
+      "actualLeadSeconds": 360
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tp",
+      "actualLeadSeconds": 360
+    },
+    {
+      "kind": "ramp",
+      "outcome": "fn",
+      "actualLeadSeconds": 540
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tp",
+      "actualLeadSeconds": 240
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "ramp",
+      "outcome": "fp",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tp",
+      "actualLeadSeconds": 420
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tp",
+      "actualLeadSeconds": 600
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tp",
+      "actualLeadSeconds": 540
+    },
+    {
+      "kind": "ramp",
+      "outcome": "fp",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tp",
+      "actualLeadSeconds": 180
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tp",
+      "actualLeadSeconds": 240
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tp",
+      "actualLeadSeconds": 360
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tp",
+      "actualLeadSeconds": 360
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "ramp",
+      "outcome": "fn",
+      "actualLeadSeconds": 600
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "ramp",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "fp",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "fp",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "fp",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "fp",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "fp",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "fp",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "burst",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 420
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 360
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 120
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 60
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 300
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 60
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 120
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 480
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 540
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 60
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 480
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 120
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 360
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 480
+    },
+    {
+      "kind": "step",
+      "outcome": "tp",
+      "actualLeadSeconds": 480
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 420
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 360
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 240
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 480
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 60
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 300
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 420
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 60
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 360
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 480
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 480
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 540
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 300
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 480
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 240
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 540
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 60
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 300
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 480
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 300
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 240
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 180
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 420
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 240
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 480
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 360
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 180
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 60
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 240
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 240
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 540
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 300
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 60
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 420
+    },
+    {
+      "kind": "step",
+      "outcome": "fn",
+      "actualLeadSeconds": 480
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "steady",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "fp",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "level-off",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "fn",
+      "actualLeadSeconds": 540
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "tp",
+      "actualLeadSeconds": 420
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "fn",
+      "actualLeadSeconds": 480
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "fn",
+      "actualLeadSeconds": 360
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "tp",
+      "actualLeadSeconds": 480
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "tp",
+      "actualLeadSeconds": 240
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "fn",
+      "actualLeadSeconds": 600
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "fn",
+      "actualLeadSeconds": 540
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "fn",
+      "actualLeadSeconds": 540
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "fn",
+      "actualLeadSeconds": 420
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "fn",
+      "actualLeadSeconds": 600
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "tp",
+      "actualLeadSeconds": 240
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "fn",
+      "actualLeadSeconds": 420
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "tp",
+      "actualLeadSeconds": 360
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "fn",
+      "actualLeadSeconds": 300
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "fn",
+      "actualLeadSeconds": 420
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "fn",
+      "actualLeadSeconds": 600
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "tp",
+      "actualLeadSeconds": 240
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "tp",
+      "actualLeadSeconds": 240
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "fn",
+      "actualLeadSeconds": 480
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "tp",
+      "actualLeadSeconds": 360
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "fn",
+      "actualLeadSeconds": 360
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "tp",
+      "actualLeadSeconds": 360
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "tp",
+      "actualLeadSeconds": 180
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "fn",
+      "actualLeadSeconds": 540
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "fn",
+      "actualLeadSeconds": 480
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "tp",
+      "actualLeadSeconds": 360
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "tp",
+      "actualLeadSeconds": 420
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "tp",
+      "actualLeadSeconds": 120
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "fn",
+      "actualLeadSeconds": 540
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "tp",
+      "actualLeadSeconds": 120
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "tp",
+      "actualLeadSeconds": 180
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "fn",
+      "actualLeadSeconds": 420
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "tn",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "fn",
+      "actualLeadSeconds": 360
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "fn",
+      "actualLeadSeconds": 360
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "fn",
+      "actualLeadSeconds": 540
+    },
+    {
+      "kind": "accelerating",
+      "outcome": "fn",
+      "actualLeadSeconds": 480
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 540
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 240
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 600
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 600
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 240
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 600
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 420
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 540
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 420
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 240
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 480
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 480
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 540
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 240
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 540
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 420
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 300
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 480
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 420
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 360
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 180
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 600
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 540
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 300
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 540
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 360
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 420
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 300
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": null
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 180
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 480
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 300
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 300
+    },
+    {
+      "kind": "gap",
+      "outcome": "abstained",
+      "actualLeadSeconds": 420
+    }
+  ]
+}

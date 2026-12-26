@@ -1,0 +1,48 @@
+{
+  "description": "CloudSentinel first resilience scenario: terminate one CloudSentinel test workload pod. This is a non-executing design document and must not be run directly.",
+  "experimentTargets": {
+    "workload": {
+      "resourceType": "aws:eks:pod",
+      "selectionMode": "ONE",
+      "filters": {
+        "namespace": "cloudsentinel-test",
+        "deployment": "cloudsentinel-test-workload",
+        "readyReplicas": "2"
+      }
+    }
+  },
+  "actions": {
+    "terminateOneWorkloadPod": {
+      "actionId": "cloudsentinel:terminate-kubernetes-pod",
+      "description": "Terminate exactly one pod selected from the target Deployment",
+      "parameters": {
+        "namespace": "cloudsentinel-test",
+        "deployment": "cloudsentinel-test-workload",
+        "selection": "ONE",
+        "command": "kubectl delete pod --wait=false"
+      }
+    }
+  },
+  "stopConditions": {
+    "readyReplicasBelowTwoHundredPercent": {
+      "requiredReadyReplicas": 2
+    },
+    "scenarioDurationSeconds": 60,
+    "syntheticRequestFailureThreshold": 0.01,
+    "abortIfClusterControlPlaneUnavailable": true,
+    "abortIfAnyNodeNotReady": true
+  },
+  "objectives": {
+    "failure": "Terminate one backend pod",
+    "recovery": "Kubernetes recreates the pod",
+    "rtoSeconds": 60,
+    "rpoSeconds": 0,
+    "rpoReason": "The workload is stateless"
+  },
+  "executionPolicy": {
+    "fisExecutionEnabled": false,
+    "humanApprovalRequired": true,
+    "minimumEnvironment": "dev",
+    "maximumBlastRadius": 1
+  }
+}

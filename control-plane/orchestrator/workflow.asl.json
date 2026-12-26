@@ -1,0 +1,289 @@
+{
+  "StartAt": "DetectIncident",
+  "TimeoutSeconds": 180,
+  "States": {
+    "DetectIncident": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "TimeoutSeconds": 10,
+      "Parameters": {
+        "FunctionName": "${RecoveryWorkerArn}",
+        "Payload": {
+          "phase": "DetectIncident",
+          "state.$": "$",
+          "execution.$": "$$.Execution.Id"
+        }
+      },
+      "OutputPath": "$.Payload",
+      "Next": "NewIncident",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException",
+            "States.Timeout",
+            "TransientError"
+          ],
+          "IntervalSeconds": 1,
+          "MaxAttempts": 2,
+          "BackoffRate": 2
+        }
+      ]
+    },
+    "NewIncident": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$.status",
+          "StringEquals": "duplicate",
+          "Next": "Done"
+        },
+        {
+          "Variable": "$.status",
+          "StringEquals": "detected",
+          "Next": "SelectRunbook"
+        }
+      ],
+      "Default": "StoreResult"
+    },
+    "SelectRunbook": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "TimeoutSeconds": 10,
+      "Parameters": {
+        "FunctionName": "${RecoveryWorkerArn}",
+        "Payload": {
+          "phase": "SelectRunbook",
+          "state.$": "$",
+          "execution.$": "$$.Execution.Id"
+        }
+      },
+      "OutputPath": "$.Payload",
+      "Next": "ApprovalGate",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException",
+            "States.Timeout",
+            "TransientError"
+          ],
+          "IntervalSeconds": 1,
+          "MaxAttempts": 2,
+          "BackoffRate": 2
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.error",
+          "Next": "RecordError"
+        }
+      ]
+    },
+    "ApprovalGate": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$.status",
+          "StringEquals": "allowed",
+          "Next": "ExecuteRecovery"
+        },
+        {
+          "Variable": "$.status",
+          "StringEquals": "pending",
+          "Next": "AwaitApproval"
+        }
+      ],
+      "Default": "StoreResult"
+    },
+    "AwaitApproval": {
+      "Type": "Wait",
+      "Seconds": 5,
+      "Next": "SelectRunbook"
+    },
+    "ExecuteRecovery": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "TimeoutSeconds": 10,
+      "Parameters": {
+        "FunctionName": "${RecoveryWorkerArn}",
+        "Payload": {
+          "phase": "ExecuteRecovery",
+          "state.$": "$",
+          "execution.$": "$$.Execution.Id"
+        }
+      },
+      "OutputPath": "$.Payload",
+      "Next": "Observed",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException",
+            "States.Timeout",
+            "TransientError"
+          ],
+          "IntervalSeconds": 1,
+          "MaxAttempts": 2,
+          "BackoffRate": 2
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.error",
+          "Next": "RecordError"
+        }
+      ]
+    },
+    "Observed": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$.status",
+          "StringEquals": "observed",
+          "Next": "VerifyHealth"
+        },
+        {
+          "Variable": "$.status",
+          "StringEquals": "pending",
+          "Next": "AwaitApproval"
+        }
+      ],
+      "Default": "StoreResult"
+    },
+    "VerifyHealth": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "TimeoutSeconds": 10,
+      "Parameters": {
+        "FunctionName": "${RecoveryWorkerArn}",
+        "Payload": {
+          "phase": "VerifyHealth",
+          "state.$": "$",
+          "execution.$": "$$.Execution.Id"
+        }
+      },
+      "OutputPath": "$.Payload",
+      "Next": "StoreResult",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException",
+            "States.Timeout",
+            "TransientError"
+          ],
+          "IntervalSeconds": 1,
+          "MaxAttempts": 2,
+          "BackoffRate": 2
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.error",
+          "Next": "RecordError"
+        }
+      ]
+    },
+    "RecordError": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "TimeoutSeconds": 10,
+      "Parameters": {
+        "FunctionName": "${RecoveryWorkerArn}",
+        "Payload": {
+          "phase": "RecordError",
+          "state.$": "$",
+          "execution.$": "$$.Execution.Id"
+        }
+      },
+      "OutputPath": "$.Payload",
+      "Next": "StoreResult",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException",
+            "States.Timeout",
+            "TransientError"
+          ],
+          "IntervalSeconds": 1,
+          "MaxAttempts": 2,
+          "BackoffRate": 2
+        }
+      ]
+    },
+    "StoreResult": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "TimeoutSeconds": 10,
+      "Parameters": {
+        "FunctionName": "${RecoveryWorkerArn}",
+        "Payload": {
+          "phase": "StoreResult",
+          "state.$": "$",
+          "execution.$": "$$.Execution.Id"
+        }
+      },
+      "OutputPath": "$.Payload",
+      "Next": "TriggerAIAnalysis",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException",
+            "States.Timeout",
+            "TransientError"
+          ],
+          "IntervalSeconds": 1,
+          "MaxAttempts": 2,
+          "BackoffRate": 2
+        }
+      ]
+    },
+    "TriggerAIAnalysis": {
+      "Type": "Pass",
+      "Comment": "Disabled. No model invocation.",
+      "Next": "Outcome"
+    },
+    "Outcome": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$.status",
+          "StringEquals": "passed",
+          "Next": "Done"
+        }
+      ],
+      "Default": "Unsuccessful"
+    },
+    "Unsuccessful": {
+      "Type": "Fail",
+      "Error": "RecoveryUnsuccessful"
+    },
+    "Done": {
+      "Type": "Succeed"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: cloudsentinel-test-workload
+  labels:
+    app.kubernetes.io/name: cloudsentinel-test-workload
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: cloudsentinel-test-workload

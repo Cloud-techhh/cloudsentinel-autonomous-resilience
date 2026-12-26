@@ -1,0 +1,21 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "IndependentCustodianOnly",
+      "Effect": "Allow",
+      "Principal": {"AWS": ${jsonencode(independent_role_arn)}},
+      "Action": "sts:AssumeRole",
+      "Condition": {
+        "ArnEquals": {"aws:PrincipalArn": ${jsonencode(independent_role_arn)}},
+        "StringEquals": {"aws:PrincipalAccount": ${jsonencode(independent_account_id)}}
+      }
+    },
+    {
+      "Sid": "NoLocalAssumption",
+      "Effect": "Deny",
+      "Principal": {"AWS": "arn:aws:iam::000000000000:root"},
+      "Action": ["sts:AssumeRole", "sts:TagSession", "sts:SetSourceIdentity"]
+    }
+  ]
+}

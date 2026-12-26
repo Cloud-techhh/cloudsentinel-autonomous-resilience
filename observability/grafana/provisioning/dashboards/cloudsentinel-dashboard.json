@@ -1,0 +1,14 @@
+{
+  "title":"CloudSentinel Incident Resilience",
+  "uid":"cloudsentinel-local",
+  "schemaVersion":39,
+  "version":1,
+  "refresh":"30s",
+  "panels":[
+    {"id":1,"title":"Experiment Created","type":"stat","gridPos":{"h":6,"w":6,"x":0,"y":0},"targets":[{"expr":"cloudsentinel_experiment_created_total","legendFormat":"Created"}]},
+    {"id":2,"title":"Experiment Completed","type":"stat","gridPos":{"h":6,"w":6,"x":6,"y":0},"targets":[{"expr":"cloudsentinel_experiment_completed_total","legendFormat":"Completed"}]},
+    {"id":3,"title":"Failed Experiments","type":"stat","gridPos":{"h":6,"w":6,"x":12,"y":0},"targets":[{"expr":"cloudsentinel_experiment_failed_total","legendFormat":"Failed"}]},
+    {"id":4,"title":"Prometheus Targets","type":"timeseries","gridPos":{"h":8,"w":12,"x":0,"y":6},"targets":[{"expr":"up","legendFormat":"{{job}}"}]},
+    {"id":5,"title":"Ready Replicas","type":"stat","gridPos":{"h":6,"w":6,"x":18,"y":0},"targets":[{"expr":"kube_deployment_status_replicas_ready{deployment=\"cloudsentinel-test-workload\"}","legendFormat":"Ready"}]}
+  ]
+}

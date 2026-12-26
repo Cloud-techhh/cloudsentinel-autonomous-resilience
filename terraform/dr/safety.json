@@ -1,0 +1,146 @@
+{
+  "run": "csdr-unarmed",
+  "started": 0,
+  "identities": {
+    "writer": {
+      "serviceAccount": "csdr-writer",
+      "namespace": "cloudsentinel-dr",
+      "trust": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": "sts:AssumeRoleWithWebIdentity",
+            "Principal": {
+              "Federated": "arn:aws:iam::000000000000:oidc-provider/oidc.eks.ap-south-1.amazonaws.com/id/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+            },
+            "Condition": {
+              "DateGreaterThanEquals": {
+                "aws:CurrentTime": "1970-01-01T00:00:00Z"
+              },
+              "DateLessThan": {
+                "aws:CurrentTime": "1970-01-01T00:15:00Z"
+              },
+              "StringEquals": {
+                "oidc.eks.ap-south-1.amazonaws.com/id/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA:aud": "sts.amazonaws.com",
+                "oidc.eks.ap-south-1.amazonaws.com/id/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA:sub": "system:serviceaccount:cloudsentinel-dr:csdr-writer"
+              }
+            }
+          }
+        ]
+      },
+      "inline": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": [
+              "dynamodb:GetItem",
+              "dynamodb:PutItem"
+            ],
+            "Resource": "arn:aws:dynamodb:ap-south-1:000000000000:table/cloudsentinel-dev-dr-ledger",
+            "Condition": {
+              "DateGreaterThanEquals": {
+                "aws:CurrentTime": "1970-01-01T00:00:00Z"
+              },
+              "DateLessThan": {
+                "aws:CurrentTime": "1970-01-01T00:15:00Z"
+              },
+              "ForAllValues:StringEquals": {
+                "dynamodb:LeadingKeys": [
+                  "csdr-unarmed"
+                ]
+              },
+              "Null": {
+                "dynamodb:LeadingKeys": "false"
+              }
+            }
+          },
+          {
+            "Effect": "Allow",
+            "Action": "secretsmanager:GetSecretValue",
+            "Resource": "arn:aws:secretsmanager:ap-south-1:000000000000:secret:cloudsentinel-dev-dr/csdr-unarmed/writer-??????",
+            "Condition": {
+              "DateGreaterThanEquals": {
+                "aws:CurrentTime": "1970-01-01T00:00:00Z"
+              },
+              "DateLessThan": {
+                "aws:CurrentTime": "1970-01-01T00:15:00Z"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "replay": {
+      "serviceAccount": "csdr-replay",
+      "namespace": "cloudsentinel-dr",
+      "trust": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": "sts:AssumeRoleWithWebIdentity",
+            "Principal": {
+              "Federated": "arn:aws:iam::000000000000:oidc-provider/oidc.eks.ap-south-1.amazonaws.com/id/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+            },
+            "Condition": {
+              "DateGreaterThanEquals": {
+                "aws:CurrentTime": "1970-01-01T00:00:00Z"
+              },
+              "DateLessThan": {
+                "aws:CurrentTime": "1970-01-01T01:30:00Z"
+              },
+              "StringEquals": {
+                "oidc.eks.ap-south-1.amazonaws.com/id/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA:aud": "sts.amazonaws.com",
+                "oidc.eks.ap-south-1.amazonaws.com/id/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA:sub": "system:serviceaccount:cloudsentinel-dr:csdr-replay"
+              }
+            }
+          }
+        ]
+      },
+      "inline": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": [
+              "dynamodb:GetItem",
+              "dynamodb:Query"
+            ],
+            "Resource": "arn:aws:dynamodb:ap-south-1:000000000000:table/cloudsentinel-dev-dr-ledger",
+            "Condition": {
+              "DateGreaterThanEquals": {
+                "aws:CurrentTime": "1970-01-01T00:00:00Z"
+              },
+              "DateLessThan": {
+                "aws:CurrentTime": "1970-01-01T01:30:00Z"
+              },
+              "ForAllValues:StringEquals": {
+                "dynamodb:LeadingKeys": [
+                  "csdr-unarmed"
+                ]
+              },
+              "Null": {
+                "dynamodb:LeadingKeys": "false"
+              }
+            }
+          },
+          {
+            "Effect": "Allow",
+            "Action": "secretsmanager:GetSecretValue",
+            "Resource": "arn:aws:secretsmanager:ap-south-1:000000000000:secret:cloudsentinel-dev-dr/csdr-unarmed/replay-??????",
+            "Condition": {
+              "DateGreaterThanEquals": {
+                "aws:CurrentTime": "1970-01-01T00:00:00Z"
+              },
+              "DateLessThan": {
+                "aws:CurrentTime": "1970-01-01T01:30:00Z"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

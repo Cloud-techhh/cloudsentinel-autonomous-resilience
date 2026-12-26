@@ -1,0 +1,24 @@
+{
+  "workload": "cloudsentinel-test-workload",
+  "failureMappings": {
+    "pod-termination": {
+      "targetRtoSeconds": 60,
+      "targetRpoSeconds": 0,
+      "actualRtoSource": "recovered_at - failure_started",
+      "actualRpoSource": "stateless workload: no persistent data",
+      "measurementSuccess": ["replacement Ready", "ready replicas >= 2", "health endpoint 200"]
+    },
+    "multiple-pod-termination": {
+      "targetRtoSeconds": 60,
+      "targetRpoSeconds": 0,
+      "actualRtoSource": "recovered_at - failure_started",
+      "actualRpoSource": "stateless workload: no persistent data",
+      "measurementSuccess": ["at least one pod retained", "final ready replicas >= 2", "health endpoint 200"]
+    },
+    "node-failure": {
+      "targetRtoSeconds": 300,
+      "targetRpoSeconds": 0,
+      "status": "future-scenario"
+    }
+  }
+}

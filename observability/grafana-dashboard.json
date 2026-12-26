@@ -1,0 +1,18 @@
+{
+  "title": "CloudSentinel Incident Resilience",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "tags": ["cloudsentinel", "resilience"],
+  "panels": [
+    {"id":1,"title":"Current Resilience Score","type":"stat","gridPos":{"h":6,"w":6,"x":0,"y":0},"targets":[{"expr":"cloudsentinel_resilience_score","legendFormat":"Score"}],"fieldConfig":{"defaults":{"unit":"none","min":0,"max":100}}},
+    {"id":2,"title":"Availability","type":"gauge","gridPos":{"h":6,"w":6,"x":6,"y":0},"targets":[{"expr":"cloudsentinel_availability_percent","legendFormat":"Availability"}],"fieldConfig":{"defaults":{"unit":"percent","min":0,"max":100,"thresholds":{"steps":[{"color":"red","value":0},{"color":"yellow","value":99},{"color":"green","value":99.9}]}}}},
+    {"id":3,"title":"Actual vs Target RTO","type":"timeseries","gridPos":{"h":8,"w":12,"x":12,"y":0},"targets":[{"expr":"cloudsentinel_actual_rto_seconds","legendFormat":"Actual RTO"},{"expr":"cloudsentinel_target_rto_seconds","legendFormat":"Target RTO"}],"fieldConfig":{"defaults":{"unit":"s"}}},
+    {"id":4,"title":"Experiment History","type":"table","gridPos":{"h":8,"w":12,"x":0,"y":6},"targets":[{"expr":"cloudsentinel_experiment_status","legendFormat":"{{experiment_id}}"}]},
+    {"id":5,"title":"Experiment Pass / Fail","type":"stat","gridPos":{"h":6,"w":6,"x":0,"y":14},"targets":[{"expr":"cloudsentinel_experiment_pass_total","legendFormat":"Passed"},{"expr":"cloudsentinel_experiment_fail_total","legendFormat":"Failed"}]},
+    {"id":6,"title":"Failed Requests","type":"timeseries","gridPos":{"h":8,"w":6,"x":6,"y":14},"targets":[{"expr":"sum(increase(cloudsentinel_failed_requests_total[5m]))","legendFormat":"Failed requests"}]},
+    {"id":7,"title":"Ready Replicas","type":"stat","gridPos":{"h":6,"w":6,"x":12,"y":14},"targets":[{"expr":"kube_deployment_status_replicas_ready{deployment=\"cloudsentinel-test-workload\"}","legendFormat":"Ready"}]},
+    {"id":8,"title":"Pod Restarts","type":"timeseries","gridPos":{"h":8,"w":6,"x":18,"y":14},"targets":[{"expr":"sum(increase(kube_pod_container_status_restarts_total{pod=~\"cloudsentinel-test-workload.*\"}[15m]))","legendFormat":"Restarts"}]},
+    {"id":9,"title":"Recent Incidents","type":"table","gridPos":{"h":8,"w":24,"x":0,"y":20},"targets":[{"expr":"cloudsentinel_incident_events","legendFormat":"{{experiment_id}} {{result}}"}]}
+  ]
+}

@@ -1,0 +1,1700 @@
+{
+  "seed": 407,
+  "thresholdPercent": 95,
+  "horizonSeconds": 600,
+  "windows": 280,
+  "tp": 30,
+  "fp": 31,
+  "tn": 136,
+  "fn": 43,
+  "abstained": 40,
+  "accuracy": 0.6916666666666667,
+  "falsePositiveRate": 0.18562874251497005,
+  "recall": 0.410958904109589,
+  "coverage": 0.8571428571428571,
+  "missedDuringAbstention": 34,
+  "medianLeadSeconds": 360.0,
+  "meanLeadSeconds": 348,
+  "cases": [
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "stable",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "spike",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "rise",
+      "outcome": "tp",
+      "actualLeadSeconds": 360,
+      "forecastSeconds": 317
+    },
+    {
+      "kind": "rise",
+      "outcome": "tp",
+      "actualLeadSeconds": 540,
+      "forecastSeconds": 515
+    },
+    {
+      "kind": "rise",
+      "outcome": "fn",
+      "actualLeadSeconds": 600,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "rise",
+      "outcome": "tp",
+      "actualLeadSeconds": 540,
+      "forecastSeconds": 486
+    },
+    {
+      "kind": "rise",
+      "outcome": "tp",
+      "actualLeadSeconds": 180,
+      "forecastSeconds": 139
+    },
+    {
+      "kind": "rise",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "rise",
+      "outcome": "tp",
+      "actualLeadSeconds": 420,
+      "forecastSeconds": 379
+    },
+    {
+      "kind": "rise",
+      "outcome": "tp",
+      "actualLeadSeconds": 360,
+      "forecastSeconds": 360
+    },
+    {
+      "kind": "rise",
+      "outcome": "tp",
+      "actualLeadSeconds": 420,
+      "forecastSeconds": 379
+    },
+    {
+      "kind": "rise",
+      "outcome": "tp",
+      "actualLeadSeconds": 180,
+      "forecastSeconds": 103
+    },
+    {
+      "kind": "rise",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "rise",
+      "outcome": "tp",
+      "actualLeadSeconds": 240,
+      "forecastSeconds": 158
+    },
+    {
+      "kind": "rise",
+      "outcome": "tp",
+      "actualLeadSeconds": 300,
+      "forecastSeconds": 242
+    },
+    {
+      "kind": "rise",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "rise",
+      "outcome": "tp",
+      "actualLeadSeconds": 360,
+      "forecastSeconds": 251
+    },
+    {
+      "kind": "rise",
+      "outcome": "tp",
+      "actualLeadSeconds": 420,
+      "forecastSeconds": 337
+    },
+    {
+      "kind": "rise",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "rise",
+      "outcome": "tp",
+      "actualLeadSeconds": 480,
+      "forecastSeconds": 384
+    },
+    {
+      "kind": "rise",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "rise",
+      "outcome": "tp",
+      "actualLeadSeconds": 240,
+      "forecastSeconds": 262
+    },
+    {
+      "kind": "rise",
+      "outcome": "tp",
+      "actualLeadSeconds": 420,
+      "forecastSeconds": 373
+    },
+    {
+      "kind": "rise",
+      "outcome": "tp",
+      "actualLeadSeconds": 180,
+      "forecastSeconds": 189
+    },
+    {
+      "kind": "rise",
+      "outcome": "tp",
+      "actualLeadSeconds": 360,
+      "forecastSeconds": 224
+    },
+    {
+      "kind": "rise",
+      "outcome": "tp",
+      "actualLeadSeconds": 420,
+      "forecastSeconds": 380
+    },
+    {
+      "kind": "rise",
+      "outcome": "tp",
+      "actualLeadSeconds": 540,
+      "forecastSeconds": 466
+    },
+    {
+      "kind": "rise",
+      "outcome": "tp",
+      "actualLeadSeconds": 480,
+      "forecastSeconds": 453
+    },
+    {
+      "kind": "rise",
+      "outcome": "fn",
+      "actualLeadSeconds": 600,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "rise",
+      "outcome": "tp",
+      "actualLeadSeconds": 240,
+      "forecastSeconds": 213
+    },
+    {
+      "kind": "rise",
+      "outcome": "tp",
+      "actualLeadSeconds": 180,
+      "forecastSeconds": 144
+    },
+    {
+      "kind": "rise",
+      "outcome": "tp",
+      "actualLeadSeconds": 360,
+      "forecastSeconds": 295
+    },
+    {
+      "kind": "rise",
+      "outcome": "tp",
+      "actualLeadSeconds": 480,
+      "forecastSeconds": 566
+    },
+    {
+      "kind": "rise",
+      "outcome": "fn",
+      "actualLeadSeconds": 300,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "rise",
+      "outcome": "tp",
+      "actualLeadSeconds": 300,
+      "forecastSeconds": 197
+    },
+    {
+      "kind": "rise",
+      "outcome": "tp",
+      "actualLeadSeconds": 240,
+      "forecastSeconds": 157
+    },
+    {
+      "kind": "rise",
+      "outcome": "tp",
+      "actualLeadSeconds": 300,
+      "forecastSeconds": 362
+    },
+    {
+      "kind": "rise",
+      "outcome": "tp",
+      "actualLeadSeconds": 240,
+      "forecastSeconds": 192
+    },
+    {
+      "kind": "rise",
+      "outcome": "tp",
+      "actualLeadSeconds": 180,
+      "forecastSeconds": 154
+    },
+    {
+      "kind": "rise",
+      "outcome": "fp",
+      "actualLeadSeconds": null,
+      "forecastSeconds": 560
+    },
+    {
+      "kind": "rise",
+      "outcome": "tp",
+      "actualLeadSeconds": 480,
+      "forecastSeconds": 495
+    },
+    {
+      "kind": "rise",
+      "outcome": "fp",
+      "actualLeadSeconds": null,
+      "forecastSeconds": 487
+    },
+    {
+      "kind": "plateau",
+      "outcome": "fp",
+      "actualLeadSeconds": null,
+      "forecastSeconds": 389
+    },
+    {
+      "kind": "plateau",
+      "outcome": "fp",
+      "actualLeadSeconds": null,
+      "forecastSeconds": 231
+    },
+    {
+      "kind": "plateau",
+      "outcome": "fp",
+      "actualLeadSeconds": null,
+      "forecastSeconds": 578
+    },
+    {
+      "kind": "plateau",
+      "outcome": "fp",
+      "actualLeadSeconds": null,
+      "forecastSeconds": 175
+    },
+    {
+      "kind": "plateau",
+      "outcome": "fp",
+      "actualLeadSeconds": null,
+      "forecastSeconds": 422
+    },
+    {
+      "kind": "plateau",
+      "outcome": "fp",
+      "actualLeadSeconds": null,
+      "forecastSeconds": 166
+    },
+    {
+      "kind": "plateau",
+      "outcome": "fp",
+      "actualLeadSeconds": null,
+      "forecastSeconds": 201
+    },
+    {
+      "kind": "plateau",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "plateau",
+      "outcome": "fp",
+      "actualLeadSeconds": null,
+      "forecastSeconds": 442
+    },
+    {
+      "kind": "plateau",
+      "outcome": "fp",
+      "actualLeadSeconds": null,
+      "forecastSeconds": 203
+    },
+    {
+      "kind": "plateau",
+      "outcome": "fp",
+      "actualLeadSeconds": null,
+      "forecastSeconds": 224
+    },
+    {
+      "kind": "plateau",
+      "outcome": "fp",
+      "actualLeadSeconds": null,
+      "forecastSeconds": 441
+    },
+    {
+      "kind": "plateau",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "plateau",
+      "outcome": "fp",
+      "actualLeadSeconds": null,
+      "forecastSeconds": 296
+    },
+    {
+      "kind": "plateau",
+      "outcome": "fp",
+      "actualLeadSeconds": null,
+      "forecastSeconds": 550
+    },
+    {
+      "kind": "plateau",
+      "outcome": "fp",
+      "actualLeadSeconds": null,
+      "forecastSeconds": 290
+    },
+    {
+      "kind": "plateau",
+      "outcome": "fp",
+      "actualLeadSeconds": null,
+      "forecastSeconds": 277
+    },
+    {
+      "kind": "plateau",
+      "outcome": "fp",
+      "actualLeadSeconds": null,
+      "forecastSeconds": 250
+    },
+    {
+      "kind": "plateau",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "plateau",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "plateau",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "plateau",
+      "outcome": "fp",
+      "actualLeadSeconds": null,
+      "forecastSeconds": 351
+    },
+    {
+      "kind": "plateau",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "plateau",
+      "outcome": "fp",
+      "actualLeadSeconds": null,
+      "forecastSeconds": 437
+    },
+    {
+      "kind": "plateau",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "plateau",
+      "outcome": "fp",
+      "actualLeadSeconds": null,
+      "forecastSeconds": 226
+    },
+    {
+      "kind": "plateau",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "plateau",
+      "outcome": "fp",
+      "actualLeadSeconds": null,
+      "forecastSeconds": 273
+    },
+    {
+      "kind": "plateau",
+      "outcome": "fp",
+      "actualLeadSeconds": null,
+      "forecastSeconds": 163
+    },
+    {
+      "kind": "plateau",
+      "outcome": "fp",
+      "actualLeadSeconds": null,
+      "forecastSeconds": 371
+    },
+    {
+      "kind": "plateau",
+      "outcome": "fp",
+      "actualLeadSeconds": null,
+      "forecastSeconds": 178
+    },
+    {
+      "kind": "plateau",
+      "outcome": "fp",
+      "actualLeadSeconds": null,
+      "forecastSeconds": 145
+    },
+    {
+      "kind": "plateau",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "plateau",
+      "outcome": "fp",
+      "actualLeadSeconds": null,
+      "forecastSeconds": 397
+    },
+    {
+      "kind": "plateau",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "plateau",
+      "outcome": "fp",
+      "actualLeadSeconds": null,
+      "forecastSeconds": 459
+    },
+    {
+      "kind": "plateau",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "plateau",
+      "outcome": "fp",
+      "actualLeadSeconds": null,
+      "forecastSeconds": 264
+    },
+    {
+      "kind": "plateau",
+      "outcome": "fp",
+      "actualLeadSeconds": null,
+      "forecastSeconds": 280
+    },
+    {
+      "kind": "plateau",
+      "outcome": "fp",
+      "actualLeadSeconds": null,
+      "forecastSeconds": 99
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 120,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 120,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 180,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 420,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 60,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 480,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 120,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 120,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 300,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 120,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 300,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 300,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 540,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 480,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 600,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 600,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 60,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 420,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 540,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 600,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 360,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 300,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 240,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 240,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 540,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 60,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 180,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 360,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 240,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 540,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 120,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 240,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 420,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 60,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 420,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 540,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 180,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 540,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 540,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "jump",
+      "outcome": "fn",
+      "actualLeadSeconds": 420,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "drift",
+      "outcome": "tn",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 240,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 360,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 180,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 240,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 480,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 300,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 600,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 360,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 120,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 540,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 240,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 420,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 240,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 600,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 480,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 540,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 300,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 480,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 300,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 480,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 420,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 180,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": null,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 120,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 420,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 600,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 600,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 420,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 240,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 360,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 240,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 180,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 180,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 360,
+      "forecastSeconds": null
+    },
+    {
+      "kind": "missing",
+      "outcome": "abstained",
+      "actualLeadSeconds": 120,
+      "forecastSeconds": null
+    }
+  ]
+}

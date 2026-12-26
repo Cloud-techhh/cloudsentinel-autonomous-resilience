@@ -1,0 +1,16 @@
+{
+  "experiment_id": "local-pod-20261224T152241Z",
+  "failure_type": "pod-termination",
+  "service": "cloudsentinel-test-workload",
+  "target_rto": 60.0,
+  "actual_rto": 12.752,
+  "target_rpo": 0,
+  "actual_rpo": 0,
+  "failed_requests": 0,
+  "attempted_requests": 18,
+  "recovery_action": "kubernetes-recreated-pod",
+  "result": "passed",
+  "failure_started": "2026-12-24T15:22:28.703366+00:00",
+  "recovered_at": "2026-12-24T15:22:41.455716+00:00",
+  "final_ready_replicas": 2
+}

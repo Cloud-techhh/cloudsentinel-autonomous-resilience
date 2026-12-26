@@ -1,0 +1,102 @@
+{
+  "StartAt": "RegisterDR",
+  "TimeoutSeconds": 1900,
+  "States": {
+    "RegisterDR": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "TimeoutSeconds": 35,
+      "Parameters": {
+        "FunctionName": "${WorkerArn}",
+        "Payload": {
+          "execution.$": "$$.Execution.Id",
+          "phase": "open"
+        }
+      },
+      "OutputPath": "$.Payload",
+      "Next": "Decision"
+    },
+    "CheckApproval": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "TimeoutSeconds": 35,
+      "Parameters": {
+        "FunctionName": "${WorkerArn}",
+        "Payload": {
+          "execution.$": "$$.Execution.Id",
+          "phase": "authorize"
+        }
+      },
+      "OutputPath": "$.Payload",
+      "Next": "Decision"
+    },
+    "CheckRestore": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "TimeoutSeconds": 35,
+      "Parameters": {
+        "FunctionName": "${WorkerArn}",
+        "Payload": {
+          "execution.$": "$$.Execution.Id",
+          "phase": "poll"
+        }
+      },
+      "OutputPath": "$.Payload",
+      "Next": "Decision",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException",
+            "States.Timeout",
+            "TransientError"
+          ],
+          "IntervalSeconds": 1,
+          "MaxAttempts": 2,
+          "BackoffRate": 2
+        }
+      ]
+    },
+    "Decision": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$.status",
+          "StringEquals": "pending",
+          "Next": "AwaitOperator"
+        },
+        {
+          "Variable": "$.status",
+          "StringEquals": "restoring",
+          "Next": "AwaitCandidate"
+        },
+        {
+          "Variable": "$.status",
+          "StringEquals": "requires-integrity-review",
+          "Next": "Quarantined"
+        }
+      ],
+      "Default": "Blocked"
+    },
+    "AwaitOperator": {
+      "Type": "Wait",
+      "Seconds": 15,
+      "Next": "CheckApproval"
+    },
+    "AwaitCandidate": {
+      "Type": "Wait",
+      "Seconds": 30,
+      "Next": "CheckRestore"
+    },
+    "Quarantined": {
+      "Type": "Succeed",
+      "Comment": "No traffic routing. A transaction audit is still required."
+    },
+    "Blocked": {
+      "Type": "Fail",
+      "Error": "RestoreNotAuthorizedOrUnready"
+    }
+  }
+}

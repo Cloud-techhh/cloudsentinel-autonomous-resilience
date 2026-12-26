@@ -1,0 +1,18 @@
+{
+  "authority": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEbROwri+B090Z7LdKc4KXdKemPG3IzdAPG65tNoM6wlLZeSODcGr/DBDaPHQqU5vAMqLX6l1x70d91SIitt0ozw==",
+  "checkpoint": "f6092a636d435f4b0670a7398c6b1c0d21d32cfb3335f2e894196b49ef110a25",
+  "keys": [
+    {
+      "version": 1,
+      "public": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEwQQirAEcvWW4QesBLDwf32+KxQ6maJIuwZfxSfV5bO8ywnbbWoQkdg+jpCxqvBjL6TESHuE8JTMonCLVfIYngw==",
+      "state": "retired",
+      "last": 1,
+      "checkpoint": "5504d830fad2bdf8c04b9c2c0537a2acf07cdaa9df4e47b42059f5d4952e2508"
+    },
+    {
+      "version": 2,
+      "public": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEL1vr5Ti5RoscEFSbEWUCc8AsJ9iap6Z6643yJZ2NnT9q0TBrLhw+oue/qRxl2MpJxtd8jNWISRW+9BbMqLGE7g==",
+      "state": "active"
+    }
+  ]
+}

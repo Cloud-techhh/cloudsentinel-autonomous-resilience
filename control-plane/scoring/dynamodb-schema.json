@@ -1,0 +1,25 @@
+{
+  "tableName": "cloudsentinel-incident-history",
+  "billingMode": "PAY_PER_REQUEST",
+  "partitionKey": {"name": "incidentId", "type": "S"},
+  "sortKey": {"name": "eventTimestamp", "type": "S"},
+  "attributes": [
+    {"name": "incidentId", "type": "S"},
+    {"name": "eventTimestamp", "type": "S"},
+    {"name": "experimentId", "type": "S"},
+    {"name": "workload", "type": "S"},
+    {"name": "status", "type": "S"}
+  ],
+  "itemFields": {
+    "rtoSeconds": "N",
+    "rpoSeconds": "N",
+    "targetRtoSeconds": "N",
+    "requestFailures": "N",
+    "readyReplicaCount": "N",
+    "approvedRunbookId": "S",
+    "policyDecision": "S",
+    "bedrockSummary": "S",
+    "bedrockRecommendation": "S",
+    "humanApprovalRequired": "BOOL"
+  }
+}

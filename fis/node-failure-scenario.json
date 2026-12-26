@@ -1,0 +1,36 @@
+{
+  "name": "cloudsentinel-node-failure-dev",
+  "description": "Optional future scenario for interrupting one worker node. Design only; deferred until pod disruption is proven.",
+  "executionEnabled": false,
+  "phase": "future",
+  "targets": {
+    "workerNodes": {
+      "resourceType": "aws:ec2:instance",
+      "selectionMode": "COUNT",
+      "count": 1,
+      "maximumTargets": 1,
+      "tagSelector": {"Project": "CloudSentinel", "Environment": "dev"}
+    }
+  },
+  "actions": {
+    "rebootTargetNode": {
+      "actionId": "aws:ec2:reboot-instances",
+      "parameters": {"durationMinutes": 5}
+    }
+  },
+  "stopConditions": [
+    {"type": "readyNodesBelow", "minimum": 1},
+    {"type": "readyReplicasBelow", "minimum": 2},
+    {"type": "durationSecondsExceeded", "maximum": 300},
+    {"type": "clusterControlPlaneUnavailable"}
+  ],
+  "rollback": {
+    "abortAction": "stop experiment",
+    "recoveryAction": "verify node health and verify workload replicas"
+  },
+  "guardrails": {
+    "humanApprovalRequired": true,
+    "environmentAllowlist": ["dev"],
+    "dedicatedFailureDomainRequired": true
+  }
+}

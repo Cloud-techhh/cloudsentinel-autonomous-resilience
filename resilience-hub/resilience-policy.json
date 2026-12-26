@@ -1,0 +1,20 @@
+{
+  "policyId": "cloudsentinel-dev-v1",
+  "environmentAllowlist": ["dev"],
+  "availabilityTargetPercent": 99.9,
+  "rtoTargetSeconds": 60,
+  "rpoTargetSeconds": 0,
+  "experimentSuccessCriteria": {
+    "rtoPassed": true,
+    "rpoPassed": true,
+    "failedRequestsMaximum": 0,
+    "finalReadyReplicasMinimum": 2,
+    "stopConditionsTriggered": false
+  },
+  "guardrails": {
+    "podTerminationMaximumTargets": 2,
+    "nodeFailureEnabled": false,
+    "destructiveActionsRequireApproval": true,
+    "aiMayExecuteRecovery": false
+  }
+}

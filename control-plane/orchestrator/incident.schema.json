@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["source", "detail-type", "detail"],
+  "properties": {
+    "source": {"const": "cloudsentinel.dev"},
+    "detail-type": {"const": "CloudSentinel Incident v1"},
+    "detail": {
+      "type": "object", "additionalProperties": false,
+      "required": ["incidentId","workload","provider","signal","failureAt","detectedAt"],
+      "properties": {
+        "incidentId": {"type":"string","pattern":"^[a-zA-Z0-9_-]{1,100}$"},
+        "workload": {"const":"cloudsentinel-test-workload"},
+        "provider": {"enum":["kubernetes-simulation","aws-fis"]},
+        "signal": {"enum":["pod-termination","health-failure","data-loss"]},
+        "failureAt": {"type":"number","minimum":0},
+        "detectedAt": {"type":"number","minimum":0}
+      }
+    }
+  }
+}

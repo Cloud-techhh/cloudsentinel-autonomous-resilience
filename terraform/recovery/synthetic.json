@@ -1,0 +1,18 @@
+{
+  "version":"0",
+  "id":"26010621-0a71-43a9-9f66-eb06064b6331",
+  "source":"cloudsentinel.dev",
+  "detail-type":"CloudSentinel Incident v1",
+  "account":"000000000000",
+  "time":"2026-12-24T15:00:01Z",
+  "region":"ap-south-1",
+  "resources":[],
+  "detail":{
+    "incidentId":"synthetic-recovery-001",
+    "workload":"cloudsentinel-test-workload",
+    "provider":"kubernetes-simulation",
+    "signal":"pod-termination",
+    "failureAt":1798124400,
+    "detectedAt":1798124401
+  }
+}

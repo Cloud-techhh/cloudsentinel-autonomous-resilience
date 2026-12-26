@@ -1,0 +1,92 @@
+# CloudSentinel
+
+> Source review copy with placeholder identifiers. Do not deploy. Private evidence, credentials, state and plans are excluded. The full custody gate requires the protected checkout. Saved telemetry is de-identified.
+
+A resilience engineering platform for investigating infrastructure health, rehearsing recovery and checking transaction integrity. The local operations console brings together EKS telemetry, dependency analysis, incident timelines, advisory recommendations, recovery history, costs and audit evidence.
+
+**[Completion report](docs/completion.md)** · Local rehearsal verified · AWS deployment held for independent security review
+
+
+
+## Run locally
+
+Use Python 3.13 or 3.14 on macOS or Linux. Preserve the `control_plane` symlink to `control-plane`. From the repository root run
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-ci.txt
+python -m uvicorn control_plane.operations:app --host 127.0.0.1 --port 8765
+```
+
+Open [the dashboard](http://127.0.0.1:8765). The default view uses saved evidence and needs no AWS credentials. Use a single worker on a trusted local machine. Keep the service on loopback.
+
+1. Select **Infrastructure** and choose a worker with the mouse or Enter to inspect dependencies.
+2. Filter **Incidents** by source and lifecycle. Inspect the synthetic escalation and resolution.
+3. Open **Local demo**, start a rehearsal and inspect the crash-loop recommendation. Approve within 120 seconds to exercise the simulator. Alternatively deny or stop a pending rehearsal.
+4. Check the two ready replicas, recovery metrics and audit entry. The private PostgreSQL drill evidence is omitted from this copy. Its status should be unavailable.
+
+See the [terminal demo](docs/demo.md).
+
+## Architecture
+
+```mermaid
+flowchart LR
+  E[EKS worker group and Auto Scaling] --> C[Read-only discovery]
+  W[CloudWatch] --> C
+  P[Local Prometheus probe] --> L[Local observations]
+  C --> G[Dependency graph and prediction]
+  G --> M[Monitoring snapshots]
+  G --> B[EventBridge early warnings]
+  B --> I[Independent advisory inbox]
+  G -. proposed .-> D[(DynamoDB incident history)]
+  D -. optional query .-> A[Loopback operations API]
+  C -. opt-in reads .-> A
+  M -. offline export .-> S[Saved evidence]
+  S --> A
+  L --> A
+  A --> U[Operations dashboard]
+  R[Separate approved recovery events] --> F[Step Functions and Lambda]
+  F --> H[Recovery history and advisory reports]
+  H --> S
+```
+
+### Incident and rehearsal data flow
+
+```mermaid
+flowchart TD
+  T[Timestamped readings] --> N[Normalize and partition by evidence source]
+  N --> O{New observation?}
+  O -->|No| X[Ignore duplicate or older sample]
+  O -->|Yes| Y[Track opening, severity and positive recovery]
+  Y --> Z[State and transition journal]
+  Z --> V[Operator review]
+  Q[Local simulated crash loop] --> K[Classifier and runbook policy]
+  K --> J{Bound operator decision}
+  J -->|Expired, denied or stopped| A[No action]
+  J -->|Approved| L[In-memory replacement]
+  L --> W[Verify readiness and endpoint]
+  W --> U[Score and audit rehearsal]
+```
+
+## Measured results
+
+| Evidence | Result | Interpretation |
+| --- | --- | --- |
+| EKS baseline | 12.752 s against 60 s, 0 of 18 requests failed | Historical stateless recovery, RPO N/A |
+| Local PostgreSQL | RTO 1.089622 s, RPO 1.441683 s, 23 final rows | Historical local run with synthetic transactions |
+| [Local rehearsal](docs/demo.md) | 38 s, 100 modeled requests, zero failures | Simulated time excludes operator delay |
+| Held-out prediction | 35.65% recall, 4.86% false positives, 360 s median lead | 350 synthetic windows, 50 abstentions excluded from rates. Recall misses the 80% objective |
+| Regression | 233 passed with disposable TLS PostgreSQL | Includes offline audit, policy, telemetry and API checks |
+
+Live identifies the origin of a measurement. The console separately marks saved and stale captures. Synthetic events use constructed inputs. Simulated results use models. Missing readings remain unknown. Predictions and AI recommendations are advisory only.
+
+## Release and operations
+
+- [Operations API, security and read-only configuration](docs/operations-api.md) · [Experiment API](docs/control-plane-api.md)
+- [CI gates and open findings](docs/ci.md) · [Deployment review](docs/deployment.md) · [Threat model](docs/threat-model.md)
+- [Discovery](docs/dependency-discovery.md) · [Prediction](docs/predictive-hardening.md) · [Stateful recovery](docs/stateful-dr.md) · [Local development](docs/local-development.md)
+
+The monitoring plan adds one on-demand table and updates the collector and its role policy in place. Estimated monthly increase at two workers is **$0.28** before credits and variable charges. The cost model allocates approximately $0.0675 to DynamoDB, $0.1728 to CloudWatch and $0.036 to Lambda. Account-wide spend is unavailable. The dashboard and demo run locally without hosted compute.
+
+Conditional deployment approval requires independent disposition of the four findings and passing release checks. Independent signing custody, KMS deployment, restricted Kubernetes access, live RDS restore, FIS and paid inference remain deferred. The AWS assessment module fails closed without trusted enrollment. Preserve the five legacy records and checksum manifests under independent custody. Their deleted historical key prevents fresh signature verification. The cancelled DR window stays inactive.
